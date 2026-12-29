@@ -112,8 +112,8 @@ h1{font-size:clamp(32px,3.34vw,48px);letter-spacing:-.03em;text-shadow:0 2px 24p
 #pause i{display:block;width:9px;height:12px;border-inline:3px solid}
 #pause.paused i{border:7px solid transparent;border-right:none;border-left:10px solid;width:auto;height:auto}
 .window{min-width:0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
-.rail{width:max-content;animation:marquee 48s linear 4s infinite}
-.rail:not(.in-view),.rail.paused,.window:hover .rail{animation-play-state:paused}
+.rail{width:max-content;animation:marquee 48s linear infinite}
+.rail.paused{animation-play-state:paused}
 .brands{--gap:clamp(54px,6vw,108px);--lead:clamp(42px,4vw,58px);gap:var(--gap);padding-inline:var(--lead) calc(var(--gap) - var(--lead))}
 .brands img{width:auto;max-width:138px;height:36px;object-fit:contain;opacity:.72;transition:opacity .25s;filter:grayscale(1)}
 .brands li:nth-child(2) img{height:46px}
@@ -132,7 +132,7 @@ h1{font-size:clamp(32px,3.34vw,48px);letter-spacing:-.03em;text-shadow:0 2px 24p
 .service p{max-width:535px}
 .service:hover,.service:focus-within{color:var(--accent)}
 .service-list:has(.service:hover) .service:not(:hover){opacity:.6}
-.peek{position:absolute;width:min(20vw,290px);aspect-ratio:1.55;left:47%;top:50%;z-index:6;pointer-events:none;border-radius:15px;overflow:hidden;opacity:.88;box-shadow:0 22px 65px #10090070;transform:translate(-50%,-50%) translate(var(--dx,0px),var(--dy,0px)) rotate(0deg) scale(.76);transition:transform .52s var(--ease),opacity .3s}
+.peek{position:absolute;width:min(20vw,290px);aspect-ratio:1.55;left:47%;top:50%;z-index:6;pointer-events:none;border-radius:15px;overflow:hidden;opacity:.88;box-shadow:0 22px 65px #10090070;transform:translate(-50%,-50%) translate(0px,0px) rotate(0deg) scale(.76);transition:transform .52s var(--ease),opacity .3s}
 .peek img,.journal img,.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
 .service:has(button[aria-expanded=true]) .peek,.service:hover .peek,.service:has(button:focus-visible) .peek{opacity:1;transform:translate(-50%,-50%) translate(var(--dx,0px),var(--dy,0px)) rotate(-4deg) scale(1)}
 #process{background:#251d18;padding:clamp(50px,4.4vw,78px) 0}
@@ -189,7 +189,8 @@ h1{font-size:clamp(32px,3.34vw,48px);letter-spacing:-.03em;text-shadow:0 2px 24p
 .hire h2{font-size:clamp(28px,2.6vw,41px)}
 .hire p{margin-top:16px}
 .actions{margin-top:26px;gap:24px}
-.hire .btn{background:#c3936d;color:white;align-items:center;justify-content:center;width:140px;height:49px;padding:0;gap:8px;border-radius:5px}
+.hire .btn{align-items:center;justify-content:center;width:140px;height:49px;padding:0;gap:8px}
+.hire .btn img{filter:brightness(0) saturate(100%) invert(9%) sepia(24%) saturate(890%) hue-rotate(345deg) brightness(94%)}
 .download{gap:8px}
 .download img{width:18px}
 .download:hover{color:var(--accent)}

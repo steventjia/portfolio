@@ -55,15 +55,21 @@ if('IntersectionObserver' in window){
 for(const row of all('.service')){
   const btn=row.querySelector('button');
   btn.removeAttribute('aria-pressed');
-  btn.setAttribute('aria-label','Preview '+btn.lastElementChild.textContent+' preview');
+  btn.setAttribute('aria-label','Preview '+btn.lastElementChild.textContent);
   btn.setAttribute('aria-expanded','false');
   btn.onclick=()=>{
     const on=btn.getAttribute('aria-expanded')==='true';
     all('.service button').forEach(b=>b.setAttribute('aria-expanded','false'));
     btn.setAttribute('aria-expanded',String(!on));
   };
+  const centerPreview=()=>{
+    row.style.removeProperty('--dx');
+    row.style.removeProperty('--dy');
+  };
+  row.addEventListener('pointerleave',centerPreview);
+  row.addEventListener('pointercancel',centerPreview);
   row.onpointermove=e=>{
-    if(reduce.matches)return;
+    if(reduce.matches || e.pointerType==='touch')return;
     let r=row.getBoundingClientRect();
     row.style.setProperty('--dx',(e.clientX-r.left-r.width/2)*.06+'px');
     row.style.setProperty('--dy',(e.clientY-r.top-r.height/2)*.2+'px');
@@ -80,17 +86,6 @@ $('#pause').onclick = function () {
   this.classList.toggle('paused',paused);
   this.setAttribute('aria-label', (paused?'Play':'Pause')+' client logos');
 };
-
-// Hold the first three logos in view before starting the marquee.
-if ('IntersectionObserver' in window) {
-  const visibility=new IntersectionObserver(([entry])=>{
-    rail.classList.toggle('in-view',entry.intersectionRatio>=.75);
-  },{threshold:[0,.75]});
-  visibility.observe($('.window'));
-} else {
-  rail.classList.add('in-view');
-}
-
 
 const stops=$('.stops'), stories=$('.stories'), panels=all('.stories article');
 stops.hidden=false;
