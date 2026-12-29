@@ -99,6 +99,24 @@ const rail = $('.rail');
 const copyLogos = $('.brands').cloneNode(true);
 copyLogos.setAttribute('aria-hidden','true');
 rail.append(copyLogos);
+// Count the initial GoTo hold only while the logo strip is fully on screen.
+let stripVisible=false, logosReady=false;
+function syncRail(){
+  rail.classList.toggle('in-view',stripVisible && logosReady && !document.hidden);
+}
+const logoStrip=$('.clients .window');
+if('IntersectionObserver' in window){
+  const logoObserver=new IntersectionObserver(entries=>{
+    stripVisible=entries[entries.length-1].intersectionRatio>=.99;
+    syncRail();
+  },{rootMargin:'-82px 0px 0px',threshold:.99});
+  logoObserver.observe(logoStrip);
+}else stripVisible=true;
+Promise.allSettled(all('.brands:first-child img').map(img=>img.decode())).then(()=>{
+  logosReady=true;
+  syncRail();
+});
+document.addEventListener('visibilitychange',syncRail);
 $('#pause').onclick = function () {
   const paused = rail.classList.toggle('paused');
   this.classList.toggle('paused',paused);

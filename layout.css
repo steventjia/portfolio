@@ -107,7 +107,7 @@ main:has(.project-3,.project-4) .feature{max-width:780px}
  .bio{font-size:21px}
  .client-inner{display:block;padding-block:20px}
  .client-label{margin-bottom:15px}
- .brands{--gap:34px;--lead:10px}
+ .brands{--gap:34px;--lead:max(16px,4vw)}
  .brands img{height:24px;max-width:88px}.brands li:nth-child(2) img{height:32px}
  .service{grid-template-columns:1fr;gap:16px;padding:24px 0;min-height:0}
  .service h3{font-size:23px;gap:12px}
