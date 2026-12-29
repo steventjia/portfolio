@@ -1,0 +1,40 @@
+/* Tokoplas artwork inside the shared case study shell */
+.panorama .flag{background:linear-gradient(#d9504b 50%,white 50%)}
+.panorama .laptop{width:91%;height:92%;left:0;top:3%}
+.panorama .screen img,.panorama .phone img{inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.panorama .phone{background:#0d1014;border:clamp(3px,.4vw,7px) solid #0d1014;aspect-ratio:375/790;right:5%;bottom:3%}
+.story{padding-bottom:0}
+.boards figure{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,1.5vw,24px)}
+.boards figcaption{margin:0}
+.boards p{color:#e0dcd8;max-width:72ch;line-height:1.68}
+.boards p:not(:nth-child(2)){margin-top:1.2em}
+.boards strong{color:var(--ink)}
+.shots{display:grid;align-items:center;gap:clamp(10px,1.4vw,20px);grid-template-columns:repeat(2,minmax(0,1fr))}
+.shots:not(.wide){background:linear-gradient(125deg,#dae6fa,#ecf6f6);padding:5%;border-radius:16px}
+.shots.seller{background:linear-gradient(125deg,#c9efee,#f3e9d9)}
+.shots.split{grid-template-columns:minmax(0,3fr) minmax(0,1fr)}
+.shots.phones{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.shots.two-phones{padding-inline:15%;gap:8%}
+.shots:not(.wide) .photo{box-shadow:0 12px 24px -6px #192a4d38}
+.shots.split .photo:last-child,.phones .photo,.two-phones .photo{border-radius:11% / 5%}
+.shots .enlarge{top:auto;width:30px;height:30px;right:8px;bottom:8px;font-size:17px}
+@media(hover:hover){
+ .shots .enlarge{opacity:0}
+ .shots .photo:is(:hover,:focus-visible) .enlarge{opacity:1}
+}
+@media(max-width:1050px){
+ .shots.wide{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:760px){
+ .shots .enlarge{display:none}
+ .boards .photo:only-of-type .enlarge{top:auto;width:32px;height:32px;right:9px;bottom:9px;font-size:18px}
+ .boards p{font-size:15px}
+ .boards figure{scroll-margin-top:88px}
+ .shots.split .photo:first-child,.shots.wide .photo{border-radius:8px}
+ .shots.two-phones{padding-inline:8%;gap:6%}
+}
+.viewerbody.tall:not(.zoom) img{width:auto;max-width:100%;max-height:100%}
+.viewerbody.tall.zoom img{width:max(100%,480px);max-width:680px}
+/* Keep jump targets stationary while each chapter fades in. */
+.boards figure[data-rise].pending{translate:none}
+#malaysia .wide{grid-template-columns:minmax(0,1fr)}

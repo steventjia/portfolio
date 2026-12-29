@@ -204,9 +204,8 @@ const prev=$('#back'),next=$('#forward'),bar=$('.progress div');
 function layout(){
   const pinned=!reduce.matches && innerWidth>900 && innerHeight>580;scene.classList.toggle('pinned',pinned);
   track.style.transform='';
-  projects.forEach(c=>c.style.transform='');
   if(pinned){
-    pan=Math.max(1,track.scrollWidth-document.documentElement.clientWidth);
+    pan=Math.max(1,track.scrollWidth-track.clientWidth);
     run=Math.max(innerHeight,pan*1.12);
     scene.style.setProperty('--run',run+'px');
     centers=projects.map(c=>c.offsetLeft+c.offsetWidth/2);
@@ -234,7 +233,7 @@ for(const [i,card] of projects.entries()){
   card.addEventListener('focus',()=>{
     highlight();
     if(!run||!card.matches(':focus-visible'))return;
-    moveThrough(centers[i]-innerWidth/2,true);
+    moveThrough(centers[i]-track.clientWidth/2,true);
   });
   card.addEventListener('blur',clear);
 }
@@ -243,7 +242,7 @@ const nameLayer=$('.word'),portrait=$('.headshot'),read=$('.read'),toTop=$('.to-
 let queued=false;
 function paint(){
   queued=false;
-  const y=scrollY,h=innerHeight,w=innerWidth;
+  const y=scrollY,h=innerHeight;
   header.classList.toggle('scrolled',y>55);
   toTop.classList.toggle('show',y>h*.9 && y+h<document.documentElement.scrollHeight-100);
   const shift=reduce.matches?0:Math.min(y,900);
@@ -254,17 +253,12 @@ function paint(){
   words.forEach((span,i)=>span.classList.toggle('unread',i>=lit));
   const bounds=scene.getBoundingClientRect();
   if(run){
-    const amount=clamp(-bounds.top/run);
+    const w=track.clientWidth,amount=clamp(-bounds.top/run);
     travel=pan*amount;
     track.style.transform='translate3d('+-travel+'px,0,0)';
     bar.style.transform='scaleX('+(w+travel)/(w+pan)+')';
     prev.disabled=amount<=.001;
     next.disabled=amount>=.999;
-    projects.forEach((c,i)=>{
-      const x=(centers[i]-travel)/w;
-      const lift=Math.min(h*.52,430)*Math.pow(clamp((x-.65)/.51),3);
-      c.style.transform='translateY('+lift+'px)';
-    });
   }
   for(const {a,node} of links){
     const box=node.getBoundingClientRect();
