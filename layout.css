@@ -5,7 +5,6 @@
 .journal:hover .milestone{transform:scale(1.07)}
 .journal img{position:absolute;inset:0}
 .stories article[hidden]{display:none}
-.service .peek img{object-position:center}
 .bio .unread{color:#958477}
 .country{font:22px/1 "Apple Color Emoji","Segoe UI Emoji",sans-serif;margin-left:-.08em}
 .device .cover-source{display:none}
@@ -66,7 +65,7 @@ main:has(.project-3,.project-4) .feature{max-width:780px}
  .orbit{width:26%;margin-right:3%}
 }
 @media(max-width:900px){
- .service{grid-template-columns:35% 40%}
+ .service{grid-template-columns:42% 54%}.service h3{font-size:22px;gap:10px}
  .profile{right:0;bottom:8%}
  .profile a{white-space:normal;line-height:1.3;width:162px}
  .profile .arrow,.online{flex-shrink:0}
@@ -111,8 +110,8 @@ main:has(.project-3,.project-4) .feature{max-width:780px}
  .brands{--gap:34px;--lead:10px}
  .brands img{height:24px;max-width:88px}.brands li:nth-child(2) img{height:32px}
  .service{grid-template-columns:1fr;gap:16px;padding:24px 0;min-height:0}
- .service button{font-size:23px;gap:12px}
- .service .peek,.service:hover .peek,.service:has(button:focus-visible) .peek,.service:has(button[aria-expanded=true]) .peek{position:static;width:100%;max-width:none;transform:none;opacity:1;aspect-ratio:2;height:auto}
+ .service h3{font-size:23px;gap:12px}
+ .service p{grid-column:1}
  .service p{max-width:none}
  .steps{grid-template-columns:1fr}
  .section-head{align-items:baseline;flex-wrap:wrap;gap:8px}
@@ -121,7 +120,7 @@ main:has(.project-3,.project-4) .feature{max-width:780px}
  .stops{display:flex;overflow:auto;gap:8px;scrollbar-width:thin;padding:4px 0 12px}
  .stops button,.stops button:is(:hover,[aria-selected=true]){flex:0 0 auto;border:1px solid var(--edge);border-radius:14px;padding:10px 14px;display:block;width:auto}
  .stops span{display:block;font-size:15px}.stops button:after{display:none}
- .journal{height:clamp(160px,50vw,290px)}.stories h3{font-size:23px}
+ .stories h3{font-size:23px}
  .track{gap:40px}.project{gap:14px}.project small{font-size:14px}.more{display:flex;justify-content:flex-start;align-items:center;font-size:17px}.more .arrow{height:42px;width:42px;font-size:20px}
  .reviews .wrap{grid-template-columns:100%}.quotes{min-height:0}.controls{grid-column:1;margin-top:10px}
  .quotes figure:not([hidden]){gap:20px}
@@ -159,7 +158,6 @@ main:has(.project-3,.project-4) .feature{max-width:780px}
 }
 @media(min-width:761px) and (max-width:900px){.profile{bottom:5%}.pass{width:148px}}
 @media(min-width:901px) and (max-width:1080px){.pass{width:min(16vw,164px)}.profile a{font-size:11px}.profile{bottom:5%}}
-@media(min-width:761px) and (max-width:1180px){.service .peek{width:18vw}}
 @media(min-width:761px){.project-4 .pair-shot{max-width:min(70vh,626px)}}
 @media(max-width:900px){#work .pin{padding-top:96px}}
 @media(hover:none){.track:has(.project:is(:hover,:focus-visible)) .project:not(:hover,:focus-visible){opacity:1}}

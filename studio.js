@@ -47,36 +47,54 @@ if('IntersectionObserver' in window){
       entry.unobserve(e.target);
     });
   },{rootMargin:'0px 0px -4% 0px'});
-  all('[data-rise]').forEach(el=>{
+  all('[data-rise],.service-preview').forEach(el=>{
     if(el.getBoundingClientRect().top>=innerHeight*.97)el.classList.add('pending');
     entry.observe(el);
   });
 }
-for(const row of all('.service')){
-  const btn=row.querySelector('button');
-  btn.removeAttribute('aria-pressed');
-  btn.setAttribute('aria-label','Preview '+btn.lastElementChild.textContent);
-  btn.setAttribute('aria-expanded','false');
-  btn.onclick=()=>{
-    const on=btn.getAttribute('aria-expanded')==='true';
-    all('.service button').forEach(b=>b.setAttribute('aria-expanded','false'));
-    btn.setAttribute('aria-expanded',String(!on));
-  };
-  const centerPreview=()=>{
-    row.style.removeProperty('--dx');
-    row.style.removeProperty('--dy');
-  };
-  row.addEventListener('pointerleave',centerPreview);
-  row.addEventListener('pointercancel',centerPreview);
-  row.onpointermove=e=>{
-    if(reduce.matches || e.pointerType==='touch')return;
-    let r=row.getBoundingClientRect();
-    row.style.setProperty('--dx',(e.clientX-r.left-r.width/2)*.06+'px');
-    row.style.setProperty('--dy',(e.clientY-r.top-r.height/2)*.2+'px');
-  };
-  row.addEventListener('focusout',()=>btn.setAttribute('aria-expanded','false'));
+// Offset from the center of the reserved column, never across the text.
+const previewMode=matchMedia('(hover:hover) and (pointer:fine) and (min-width:761px)');
+const serviceRows=all('.service');
+function hidePreview(row){
+  row.removeAttribute('data-preview');
+  row.style.removeProperty('--dx');
+  row.style.removeProperty('--dy');
 }
-document.addEventListener('keydown',e=>{if(e.key==='Escape')all('.service button').forEach(b=>b.setAttribute('aria-expanded','false'))});
+function showPreview(row){
+  if(!previewMode.matches)return;
+  serviceRows.forEach(other=>{if(other!==row)hidePreview(other)});
+  row.setAttribute('data-preview','');
+}
+for(const row of serviceRows){
+  const configure=()=>{
+    hidePreview(row);
+    if(previewMode.matches)row.tabIndex=0;
+    else row.removeAttribute('tabindex');
+  };
+  configure();
+  previewMode.addEventListener('change',configure);
+  const follow=e=>{
+    if(reduce.matches||e.pointerType==='touch'||!row.hasAttribute('data-preview'))return;
+    const bounds=row.getBoundingClientRect();
+    const x=clamp((e.clientX-bounds.left)/bounds.width)-.5;
+    const y=clamp((e.clientY-bounds.top)/bounds.height)-.5;
+    row.style.setProperty('--dx',x*bounds.width*.035+'px');
+    row.style.setProperty('--dy',y*16+'px');
+  };
+  row.addEventListener('pointerenter',e=>{
+    if(e.pointerType==='touch')return;
+    showPreview(row);
+    follow(e);
+  });
+  row.addEventListener('pointermove',follow);
+  row.addEventListener('focus',()=>{
+    if(row.matches(':focus-visible'))showPreview(row);
+  });
+  for(const evt of ['pointerleave','pointercancel','blur'])row.addEventListener(evt,()=>hidePreview(row));
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')serviceRows.forEach(hidePreview);
+});
 const rail = $('.rail');
 const copyLogos = $('.brands').cloneNode(true);
 copyLogos.setAttribute('aria-hidden','true');
