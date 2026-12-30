@@ -116,23 +116,23 @@ const rail = $('.rail');
 const copyLogos = $('.brands').cloneNode(true);
 copyLogos.setAttribute('aria-hidden','true');
 rail.append(copyLogos);
-// Count the initial GoTo hold only while the logo strip is fully on screen.
-let stripVisible=false, logosReady=false;
-function syncRail(){
-  rail.classList.toggle('in-view',stripVisible && logosReady && !document.hidden);
-}
+// Start as GoTo comes into view, without waiting for the rest of the strip.
 const logoStrip=$('.clients .window');
+const firstLogo=rail.querySelector('img');
+let stripVisible=false;
+function syncRail(){
+  rail.classList.toggle('in-view',stripVisible && firstLogo.complete && !document.hidden);
+}
 if('IntersectionObserver' in window){
   const logoObserver=new IntersectionObserver(entries=>{
-    stripVisible=entries[entries.length-1].intersectionRatio>=.99;
+    stripVisible=entries[entries.length-1].intersectionRatio>=.9;
     syncRail();
-  },{rootMargin:'-82px 0px 0px',threshold:.99});
+  },{rootMargin:'-82px 0px 0px',threshold:.9});
   logoObserver.observe(logoStrip);
 }else stripVisible=true;
-Promise.allSettled(all('.brands:first-child img').map(img=>img.decode())).then(()=>{
-  logosReady=true;
-  syncRail();
-});
+firstLogo.addEventListener('load',syncRail,{once:true});
+firstLogo.addEventListener('error',syncRail,{once:true});
+syncRail();
 document.addEventListener('visibilitychange',syncRail);
 $('#pause').onclick = function () {
   const paused = rail.classList.toggle('paused');
@@ -282,7 +282,6 @@ let opening, watcher, cardInView=false;
 function finishDeal(){
   watcher?.disconnect();
   document.removeEventListener('visibilitychange',syncOpening);
-  window.removeEventListener('load',syncOpening);
   pass.removeAttribute('data-deal');
   opening?.cancel();
   opening=null;
@@ -290,7 +289,7 @@ function finishDeal(){
 function syncOpening(){
   if(!pass.hasAttribute('data-deal'))return;
   if(reduce.matches || !turn.animate){finishDeal();return}
-  if(document.hidden || !cardInView || document.readyState!=='complete'){
+  if(document.hidden || !cardInView){
     opening?.pause();
     return;
   }
@@ -300,7 +299,7 @@ function syncOpening(){
       {transform:'translateZ(85px) rotateY(-96deg)',offset:.42,easing:'cubic-bezier(.18,.64,.35,1)'},
       {transform:'translateZ(14px) rotateY(5deg)',offset:.81,easing:'ease-in-out'},
       {transform:'translateZ(0px) rotateY(0deg)'}
-    ],{delay:1200,duration:1350,fill:'both'});
+    ],{delay:240,duration:1350,fill:'both'});
     opening.onfinish=finishDeal;
   }else if(opening.playState==='paused')opening.play();
 }
@@ -312,7 +311,6 @@ if('IntersectionObserver' in window){
   watcher.observe(pass);
 }else cardInView=true;
 document.addEventListener('visibilitychange',syncOpening);
-window.addEventListener('load',syncOpening,{once:true});
 syncOpening();
 pass.addEventListener('click',()=>{
   if(pass.hasAttribute('data-deal')){finishDeal();return}
