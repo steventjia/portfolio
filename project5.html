@@ -2,17 +2,28 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+  if (/project[1-6]\.html$/.test(location.pathname)) location.replace('./');
+  else if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+}
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1e1e1e">
 <meta name="description" content="Steven’s work as Lead UI/UX Designer at RiddleStory in the Netherlands, from the 2.0 rebrand to dashboards, onboarding games and more.">
 <title>Lead UI/UX Start-Up Journey at RiddleStory, Netherlands | Steven</title>
 <link rel="icon" href="media/avatar.png?v=74edaf2bbf">
 <link rel="stylesheet" href="studio.css?v=02e323d399">
-<link rel="stylesheet" href="study.css?v=c508b4eead">
+<link id="study-style" rel="stylesheet" href="study.css?v=c508b4eead" media="all">
 <link rel="stylesheet" href="layout.css?v=cac32621d0">
 <noscript><style>.pass[data-deal] .turn{transform:none}</style></noscript>
-<link rel="stylesheet" href="music.css?v=7b9b112c84">
-<script src="music.js?v=89c25a146c" defer></script>
+<link id="tokoplas-style" rel="stylesheet" href="tokoplas.css?v=7e5855cd37" media="not all">
+<link rel="stylesheet" href="music.css?v=7395754621">
+<script defer src="lenis.js?v=2aaa140248"></script>
+<script defer src="music.js?v=c742ac6767"></script>
+<script defer src="studio.js?v=b3a0600773"></script>
+<script defer src="study.js?v=6d92c0246b"></script>
+<script defer src="navigation.js?v=bdca58ca82"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -129,8 +140,5 @@
 </div><a class="inline" href="#home">Back to top ↑</a></div></div>
 </footer>
 <a href="#home" class="to-top" aria-label="Back to top">↑</a>
-<script src="lenis.js"></script>
-<script src="navigation.js"></script>
-<script src="study.js?v=c3cc5524f2"></script>
 </body>
 </html>

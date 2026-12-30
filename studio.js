@@ -1,5 +1,4 @@
-
-'use strict';
+function mountHome({on, watch, signal}) {
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion:reduce)');
 const clamp=(x,low=0,high=1)=>Math.min(Math.max(x,low),high);
@@ -11,23 +10,25 @@ function go(y,immediate=false){
 }
 const clock=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jakarta'});
 function setTime(){$('.clock').textContent=clock.format(new Date())+' WIB'}
-setTime();setInterval(setTime,15000);
+setTime();
+const clockTimer=setInterval(setTime,15000);
+let greetingTimer;
 const greetings=['Halo','Hello','Hoi'], greeting=$('.salute b');
 let phrase=0;
 function type(){
-  if(reduce.matches || document.hidden || document.documentElement.classList.contains('welcoming') || scrollY>innerHeight){setTimeout(type,2000);return}
+  if(reduce.matches || document.hidden || document.documentElement.classList.contains('welcoming') || scrollY>innerHeight){greetingTimer=setTimeout(type,2000);return}
   let word=greetings[phrase],pos=word.length;
   phrase=(phrase+1)%greetings.length;
   function tick(){
     if(reduce.matches){greeting.textContent='Halo';return}
-    if(pos>0) {greeting.textContent=word.slice(0,--pos);setTimeout(tick,75)}
+    if(pos>0) {greeting.textContent=word.slice(0,--pos);greetingTimer=setTimeout(tick,75)}
     else if(greeting.textContent.length<greetings[phrase].length){
-      greeting.textContent=greetings[phrase].slice(0,greeting.textContent.length+1);setTimeout(tick,104);
-    }else setTimeout(type,3200);
+      greeting.textContent=greetings[phrase].slice(0,greeting.textContent.length+1);greetingTimer=setTimeout(tick,104);
+    }else greetingTimer=setTimeout(type,3200);
   }
   tick();
 }
-setTimeout(type,3400);
+greetingTimer=setTimeout(type,3400);
 const words=[];
 for(const p of all('.bio')){
   const content=p.textContent;
@@ -52,7 +53,7 @@ if(!reduce.matches && 'IntersectionObserver' in window){
   }));
 }
 if('IntersectionObserver' in window){
-  const entry=new IntersectionObserver(entries=>{
+  const entry=watch(entries=>{
     entries.forEach(e=>{
       if(!e.isIntersecting)return;
       const el=e.target;
@@ -89,7 +90,7 @@ for(const row of serviceRows){
     else row.removeAttribute('tabindex');
   };
   configure();
-  previewMode.addEventListener('change',configure);
+  on(previewMode,'change',configure);
   const follow=e=>{
     if(reduce.matches||e.pointerType==='touch'||!row.hasAttribute('data-preview'))return;
     const bounds=row.getBoundingClientRect();
@@ -109,7 +110,7 @@ for(const row of serviceRows){
   });
   for(const evt of ['pointerleave','pointercancel','blur'])row.addEventListener(evt,()=>hidePreview(row));
 }
-document.addEventListener('keydown',e=>{
+on(document,'keydown',e=>{
   if(e.key==='Escape')serviceRows.forEach(hidePreview);
 });
 const rail = $('.rail');
@@ -124,7 +125,7 @@ function syncRail(){
   rail.classList.toggle('in-view',stripVisible && firstLogo.complete && !document.hidden);
 }
 if('IntersectionObserver' in window){
-  const logoObserver=new IntersectionObserver(entries=>{
+  const logoObserver=watch(entries=>{
     stripVisible=entries[entries.length-1].intersectionRatio>=.9;
     syncRail();
   },{rootMargin:'-82px 0px 0px',threshold:.9});
@@ -133,7 +134,7 @@ if('IntersectionObserver' in window){
 firstLogo.addEventListener('load',syncRail,{once:true});
 firstLogo.addEventListener('error',syncRail,{once:true});
 syncRail();
-document.addEventListener('visibilitychange',syncRail);
+on(document,'visibilitychange',syncRail);
 $('#pause').onclick = function () {
   const paused = rail.classList.toggle('paused');
   this.classList.toggle('paused',paused);
@@ -252,12 +253,12 @@ function paint(){
     else a.removeAttribute('aria-current');
   }
 }
-function queue(){if(!queued){requestAnimationFrame(paint);queued=true}}
-window.addEventListener('scroll',queue,{passive:true});
-window.addEventListener('resize',layout);
-reduce.addEventListener('change',setMotion);
+function queue(){if(!queued){requestAnimationFrame(()=>{if(!signal.aborted)paint()});queued=true}}
+on(window,'scroll',queue,{passive:true});
+on(window,'resize',layout);
+on(reduce,'change',setMotion);
 setMotion();
-document.fonts.ready.then(layout);
+document.fonts.ready.then(()=>{if(!signal.aborted)layout()});
 const legacy={'#works':'#work','#section-2':'#services','#section-4':'#work','#section-1':'#home','#section-6':'#about'};
 function navigate(hash,immediate=false){
   const node=document.getElementById((legacy[hash]||hash).slice(1));
@@ -273,8 +274,8 @@ all('a[href^="#"]').forEach(link=>link.addEventListener('click',e=>{
   const destination=$(link.hash);
   if(destination){destination.tabIndex=-1;destination.focus({preventScroll:true})}
 }));
-window.addEventListener('popstate',()=>navigate(location.hash||'#home'));
-if(location.hash)window.addEventListener('load',()=>{layout();navigate(location.hash,true)},{once:true});
+
+
 
 // Start on the back. Count only time when the card is actually in view.
 const pass=$('.pass'), turn=pass.querySelector('.turn');
@@ -304,14 +305,14 @@ function syncOpening(){
   }else if(opening.playState==='paused')opening.play();
 }
 if('IntersectionObserver' in window){
-  watcher=new IntersectionObserver(([entry])=>{
+  watcher=watch(([entry])=>{
     cardInView=entry.intersectionRatio>=.7;
     syncOpening();
   },{threshold:[0,.7]});
   watcher.observe(pass);
 }else cardInView=true;
-window.addEventListener('portfolio-enter',syncOpening,{once:true});
-document.addEventListener('visibilitychange',syncOpening);
+on(window,'portfolio-enter',syncOpening,{once:true});
+on(document,'visibilitychange',syncOpening);
 syncOpening();
 pass.addEventListener('click',()=>{
   if(pass.hasAttribute('data-deal')){finishDeal();return}
@@ -328,5 +329,19 @@ pass.addEventListener('pointermove',e=>{
 pass.addEventListener('pointerleave',()=>{
   for(const prop of ['--rx','--ry','--light'])pass.style.removeProperty(prop);
 });
-reduce.addEventListener('change',finishDeal);
-
+on(reduce,'change',finishDeal);
+signal.addEventListener('abort',()=>{
+  clearInterval(clockTimer);
+  clearTimeout(greetingTimer);
+  finishDeal();
+  smooth?.destroy();
+});
+return (hash, y) => {
+  smooth?.resize();
+  if (y != null) {
+    if (smooth) smooth.scrollTo(y, {immediate:true});
+    else window.scrollTo({top:y,behavior:'instant'});
+  } else navigate(hash || '#home', true);
+  queue();
+};
+}

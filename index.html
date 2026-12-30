@@ -2,16 +2,30 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+  if (/project[1-6]\.html$/.test(location.pathname)) location.replace('./');
+  else if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+}
+document.documentElement.classList.add('starting');
+setTimeout(() => document.documentElement.classList.remove('starting'), 5000);
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1e1e1e">
 <meta name="description" content="Steven, a UI/UX &amp; Product Designer based in Indonesia. Explore selected work in e-commerce, mobile apps, websites and digital products.">
 <title>Steven | UI/UX &amp; Product Designer</title>
 <link rel="icon" href="media/avatar.png?v=74edaf2bbf">
 <link rel="stylesheet" href="studio.css?v=02e323d399">
+<link id="study-style" rel="stylesheet" href="study.css?v=c508b4eead" media="not all">
 <link rel="stylesheet" href="layout.css?v=cac32621d0">
 <noscript><style>.pass[data-deal] .turn{transform:none}</style></noscript>
-<link rel="stylesheet" href="music.css?v=7b9b112c84">
-<link rel="preload" as="script" href="music.js?v=89c25a146c">
+<link id="tokoplas-style" rel="stylesheet" href="tokoplas.css?v=7e5855cd37" media="not all">
+<link rel="stylesheet" href="music.css?v=7395754621">
+<script defer src="lenis.js?v=2aaa140248"></script>
+<script defer src="music.js?v=c742ac6767"></script>
+<script defer src="studio.js?v=b3a0600773"></script>
+<script defer src="study.js?v=6d92c0246b"></script>
+<script defer src="navigation.js?v=bdca58ca82"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -56,12 +70,10 @@
         <circle cx="34" cy="137" r="2" fill="currentColor"/>
       </svg>
     </div>
-    <h2 id="welcome-title">Steven <em>Tjia</em></h2>
-    <p>UI/UX &amp; Product Designer</p>
+    <h2 id="welcome-title">Steven’s <em>Portfolio</em></h2>
     <button type="button" class="pill" autofocus aria-label="Enter portfolio and play music">Enter portfolio <i class="arrow" aria-hidden="true">↗</i></button>
   </div>
 </dialog>
-<script src="music.js?v=89c25a146c"></script>
 <main id="main">
 <section class="hero" id="home" aria-label="Steven Tjia">
   <div class="aura"></div>
@@ -320,8 +332,5 @@
 </div><a class="inline" href="#home">Back to top ↑</a></div></div>
 </footer>
 <a href="#home" class="to-top" aria-label="Back to top">↑</a>
-<script src="lenis.js"></script>
-<script src="navigation.js"></script>
-<script src="studio.js?v=03904f4730"></script>
 </body>
 </html>

@@ -1,5 +1,4 @@
-
-'use strict';
+function mountStudy({on, watch, signal}) {
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const clamp=n=>Math.min(Math.max(n,0),1);
@@ -20,7 +19,7 @@ const words=intro.textContent.trim().split(' ').map(word=>{
 });
 intro.replaceChildren(...words.flatMap((s,i)=>i?[' ',s]:[s]));
 if('IntersectionObserver' in window){
-  const reveal=new IntersectionObserver(entries=>{
+  const reveal=watch(entries=>{
     for(const e of entries)if(e.isIntersecting){
       e.target.classList.remove('pending');reveal.unobserve(e.target);
     }
@@ -60,7 +59,7 @@ function repaint(){
   if(sections.length)active(sections,h*.39);
   workzone.style.backgroundColor=colors[active(jumps,h*.37,true)];
 }
-function queue(){if(!queued){queued=true;requestAnimationFrame(repaint)}}
+function queue(){if(!queued){queued=true;requestAnimationFrame(()=>{if(!signal.aborted)repaint()})}}
 function navigate(hash,instant=false){
   const target=destination(hash);
   if(!target)return;
@@ -78,11 +77,11 @@ all('a[href^="#"]').forEach(link=>link.addEventListener('click',e=>{
   if(!link.matches('.jump')){target.tabIndex=-1;target.focus({preventScroll:true})}
   navigate(link.hash);
 }));
-window.addEventListener('scroll',queue,{passive:true});
-window.addEventListener('resize',queue);
-window.addEventListener('popstate',()=>navigate(location.hash||'#home'));
-window.addEventListener('load',()=>{smooth?.resize();if(location.hash)navigate(location.hash,true);queue()});
-reduced.addEventListener('change',motion);
+on(window,'scroll',queue,{passive:true});
+on(window,'resize',queue);
+
+
+on(reduced,'change',motion);
 motion();
 
 // Keep the document at its reading position while viewing original boards.
@@ -151,5 +150,18 @@ if(player && player.showModal){
     smooth?.start();
     trigger.focus({preventScroll:true});
   });
-  window.addEventListener('pagehide',()=>{if(player.open)player.close()});
+  on(window,'pagehide',()=>{if(player.open)player.close()});
+}
+signal.addEventListener('abort',()=>{
+  smooth?.destroy();
+  player?.querySelector('.video-slot')?.replaceChildren();
+});
+return (hash, y) => {
+  smooth?.resize();
+  if (y != null) {
+    if (smooth) smooth.scrollTo(y, {immediate:true});
+    else window.scrollTo({top:y,behavior:'instant'});
+  } else navigate(hash || '#home', true);
+  queue();
+};
 }

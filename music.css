@@ -1,3 +1,4 @@
+html.starting body{visibility:hidden}
 .header-actions{display:flex;align-items:center;gap:12px}
 .music-toggle:not([hidden]){
   width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
@@ -40,10 +41,11 @@ html.welcoming,html.welcoming body{overflow:hidden;overscroll-behavior:none}
 #welcome{
   position:fixed;inset:0;margin:0;padding:0;border:0;
   width:100%;max-width:none;height:100%;max-height:none;
-  color:var(--ink);background:radial-gradient(ellipse 56% 66% at 50% 43%,#2d1e16 0%,#191410 49%,transparent 85%),#110f0e;
+  color:var(--ink);background:transparent;
   overflow:auto;overscroll-behavior:contain;isolation:isolate;
 }
 #welcome::backdrop{background:transparent}
+#welcome::before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse 56% 66% at 50% 43%,#2d1e16 0%,#191410 49%,transparent 85%),#110f0e}
 .welcome-content{
   min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;
   text-align:center;padding:32px 16px 44px;
@@ -59,30 +61,51 @@ html.welcoming,html.welcoming body{overflow:hidden;overscroll-behavior:none}
   filter:sepia(.14) contrast(1.04);
 }
 .welcome-art svg{position:absolute;inset:0;width:100%;height:100%;color:#ffdaad}
-#welcome-title{font:700 clamp(48px,min(6.2vw,9svh),78px)/1.12 Rounded,sans-serif;letter-spacing:-.055em;margin-top:clamp(16px,2.3svh,26px)}
-.welcome-content p{font-size:clamp(15px,1.35vw,19px);color:#cfbfb3;margin-top:9px;letter-spacing:-.01em}
+#welcome-title{font:700 clamp(32px,min(10.1vw,9svh),76px)/1.12 Rounded,sans-serif;letter-spacing:-.055em;margin-top:clamp(16px,2.3svh,26px)}
 .welcome-content .pill{margin-top:clamp(30px,5svh,52px)}
 .welcome-content .pill:is(:hover,:focus-visible) .arrow{transform:rotate(45deg)}
 @media(max-width:650px){
-  #welcome{background:radial-gradient(ellipse 82% 49% at 50% 42%,#302017,transparent 92%),#110f0e}
+  #welcome::before{background:radial-gradient(ellipse 82% 49% at 50% 42%,#302017,transparent 92%),#110f0e}
   .welcome-content{--cta-size:14px}
 }
 @media(max-height:520px){
   .welcome-content{padding-block:14px}
   .welcome-art{width:clamp(104px,42svh,210px)}
   #welcome-title{font-size:36px;margin-top:8px}
-  .welcome-content p{font-size:14px;margin-top:4px}
   .welcome-content .pill{margin-top:16px}
 }
 @media(prefers-reduced-motion:no-preference){
-  #welcome{transition:opacity .55s ease}
-  #welcome.leaving{opacity:0}
-  #welcome.leaving .welcome-content{transform:translateY(-14px) scale(1.025);transition:transform .55s var(--reveal-ease)}
-  .welcome-art{animation:rise 1s var(--reveal-ease) backwards}
-  #welcome-title,.welcome-content p,.welcome-content .pill{animation:rise .85s var(--reveal-ease) backwards}
-  #welcome-title{animation-delay:.08s}
-  .welcome-content p{animation-delay:.14s}
-  .welcome-content .pill{animation-delay:.2s}
-  .welcome-art svg{animation:welcome-drift 8s ease-in-out alternate infinite}
+
+  .welcome-art,#welcome-title,.welcome-content .pill{animation:rise .9s var(--reveal-ease) backwards}
+  #welcome-title{animation-delay:.07s}
+  .welcome-content .pill{animation-delay:.14s}
+  .welcome-art{perspective:680px}
+  .welcome-portrait{transition:transform .52s var(--ease),box-shadow .55s}
+  .welcome-portrait img{transition:transform .72s var(--ease),filter .6s;transform-origin:34% 28%}
+  .welcome-portrait::after{
+    content:'';position:absolute;inset:0;opacity:0;transition:opacity .4s;
+    background:radial-gradient(circle at var(--light-x,50%) var(--light-y,30%),#ffdfb84d,transparent 55%);
+  }
+  .welcome-art svg{pointer-events:none;transition:transform .85s var(--ease)}
+  .welcome-art svg g{transform-origin:center;animation:welcome-drift 7s ease-in-out alternate infinite}
+  .welcome-art use{transform-box:fill-box;transform-origin:center;transition:rotate .88s var(--ease),scale .6s var(--ease)}
   @keyframes welcome-drift{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+  @media(hover:hover){
+    .welcome-art:hover .welcome-portrait{transform:rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg)) scale(1.06);box-shadow:0 0 0 1px #ffdbab99,0 12px 74px #d67e3c61}
+    .welcome-art:hover img{transform:scale(1.11);filter:sepia(0) contrast(1.1)}
+    .welcome-art:hover .welcome-portrait::after{opacity:1}
+    .welcome-art:hover svg{transform:rotate(14deg) scale(1.08)}
+    .welcome-art:hover use{rotate:135deg;scale:1.25}
+  }
+  #welcome.leaving .welcome-content{opacity:0;transform:translateY(-22px);transition:opacity .21s,transform .32s ease}
+  #welcome.leaving::before{opacity:0;transition:opacity .49s .4s ease}
+  #welcome.leaving{overflow:hidden;pointer-events:none}
+  .draw-card{position:fixed;border-radius:12px;perspective:1050px;container-type:inline-size;pointer-events:none}
+  .draw-card .turn{transform:rotateY(-180deg);transition:none}
+  .draw-card .back::after{animation:draw-glint .76s .08s ease-in-out}
+  @keyframes draw-glint{from{opacity:.2;background-position:100% 50%}50%{opacity:1}to{opacity:0;background-position:0 50%}}
+  .dealing .hero :is(.salute,.word,.title,.headshot,.salute i){animation-play-state:running}
+  .hero .profile.dealt{animation:none}
+  .profile.dealt a{animation:rise .6s .76s backwards}
 }
+@media(max-width:410px){#welcome-title{font-size:9.85vw}}
