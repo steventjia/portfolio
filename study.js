@@ -55,7 +55,7 @@ function repaint(){
   product.style.translate='0 '+(-travel*.055)+'px';
   sky.style.translate='-50% calc(-50% + '+travel*.20+'px)';
   const r=intro.getBoundingClientRect();
-  const lit=reduced.matches?words.length:Math.round(words.length*clamp((h*.94-r.top)/(r.height*.9+h*.19)));
+  const lit=reduced.matches?words.length:Math.round(words.length*clamp((h*.94-r.top)/(r.height+h*.26)));
   words.forEach((span,i)=>span.classList.toggle('unread',i>=lit));
   if(sections.length)active(sections,h*.39);
   workzone.style.backgroundColor=colors[active(jumps,h*.37,true)];

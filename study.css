@@ -33,8 +33,8 @@ header.scrolled{background:#131210eb;backdrop-filter:blur(16px)}
 .mock:hover .laptop{transform:rotateY(-3deg) rotateX(2deg) rotateZ(-1deg) translateY(-2%)}
 .mock:hover .phone{transform:translateZ(52px) rotateZ(2deg) translateY(-5%)}
 @media(prefers-reduced-motion:no-preference){
- .return,.lead>*,.mock,.sky{animation:rise .96s var(--ease) backwards}
- .lead h1{animation-delay:.1s}.lead p,.mock{animation-delay:.19s}.lead a{animation-delay:.29s}
+ .return,.lead>*,.mock,.sky{animation:rise var(--reveal-duration) var(--reveal-ease) backwards}
+ .lead h1{animation-delay:.14s}.lead p,.mock{animation-delay:.26s}.lead a{animation-delay:.38s}
 }
 .pair{display:grid;grid-template-columns:31% 64%;justify-content:space-between;align-items:start}
 .story,.roles,.process-block,.contrast,.workzone{padding-block:var(--gap)}
@@ -112,6 +112,6 @@ html:has(dialog[open]){overflow:hidden}
 .viewerbody.mac-view .viewer-frame{position:relative;overflow:hidden;border-radius:10px;width:min(100%,calc((100vh - 132px) * 1.777));margin:auto;flex:none;aspect-ratio:16/9}
 .viewerbody.mac-view.zoom .viewer-frame{width:max(120%,1420px)}
 @media(prefers-reduced-motion:no-preference){
- .finder{animation:rise 1s .35s var(--ease) backwards}
+ .finder{animation:rise var(--reveal-duration) .4s var(--reveal-ease) backwards}
  .finder:is(:hover,:focus-visible){transform:translateY(-5%) rotateY(0) rotateZ(0) scale(1.08)}
 }

@@ -1,6 +1,6 @@
 @font-face{font-family:Rounded;src:url("media/rounded.woff2") format("woff2");font-display:swap}
 @font-face{font-family:Text;src:url("media/text.woff2") format("woff2");font-display:swap}
-:root{--cta-size:15px;color-scheme:dark;--base:#131210;--process-bg:#251d18;--ink:#fffaf3;--accent:#e1a877;--gold:#c3936d;--muted:#b9b4af;--edge:#ffffff24;--ease:cubic-bezier(.2,.88,.25,1);--page:min(89vw,1280px);--pad:calc((100% - var(--page))/2);background:var(--base);color:var(--ink)}
+:root{--cta-size:15px;color-scheme:dark;--base:#131210;--process-bg:#251d18;--ink:#fffaf3;--accent:#e1a877;--gold:#c3936d;--muted:#b9b4af;--edge:#ffffff24;--reveal-duration:1.45s;--reveal-ease:cubic-bezier(.22,.62,.26,1);--ease:cubic-bezier(.2,.88,.25,1);--page:min(89vw,1280px);--pad:calc((100% - var(--page))/2);background:var(--base);color:var(--ink)}
 *{box-sizing:border-box}
 body,figure,blockquote,p,h1,h2,h3,ol,ul{margin:0}
 body{font:16px/1.6 Text,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -114,7 +114,7 @@ h1{font-size:clamp(32px,3.34vw,48px);letter-spacing:-.03em;text-shadow:0 2px 24p
 }
 .bio{font:500 clamp(22px,1.88vw,30px)/1.4 Rounded;letter-spacing:-.015em}
 .bio+.bio{margin:15px 0 26px}
-.bio span{color:var(--ink);transition:color .18s}
+.bio span{color:var(--ink);transition:color .56s ease-out}
 .bio .unread{color:#746558}
 .client-inner,.client-label,.rail,.brands{display:flex;align-items:center}
 .client-inner{gap:4vw;padding:34px 0}
@@ -162,7 +162,7 @@ h1{font-size:clamp(32px,3.34vw,48px);letter-spacing:-.03em;text-shadow:0 2px 24p
 @media(hover:none),(pointer:coarse),(max-width:760px){
  .service{row-gap:20px}
  @media(prefers-reduced-motion:no-preference){
-  .service-preview{transition:opacity .55s ease,transform .7s var(--ease)}
+  .service-preview{transition:opacity 1s ease,transform 1.25s var(--reveal-ease)}
   .service-preview.pending{opacity:0;transform:translateY(14px) scale(.95)}
  }
 }
@@ -282,28 +282,43 @@ footer .lower p{margin:0}
 .social a:hover img{transform:translateY(-4px)}
 .to-top{position:fixed;bottom:20px;right:18px;z-index:10;opacity:0;visibility:hidden;background:#17120ebd;backdrop-filter:blur(15px);color:var(--accent);transition:opacity .4s,background .4s,visibility .4s}
 .to-top.show{opacity:1;visibility:visible}
-@keyframes rise{from{opacity:0;translate:0 32px;filter:blur(10px)}to{opacity:1;translate:0 0}}
-@keyframes face{from{opacity:0;translate:0 45px}to{opacity:1;translate:0 0}}
+@keyframes rise{from{opacity:0;translate:0 26px}to{opacity:1;translate:0 0}}
+@keyframes face{from{opacity:0;translate:0 34px}to{opacity:1;translate:0 0}}
 @media(prefers-reduced-motion:no-preference){
- .word,.salute,.title,.profile,.reveal{animation:rise .95s var(--ease) backwards}
- .headshot{animation:face 1.05s .16s var(--ease) backwards}
+ .word,.salute,.title,.profile,.reveal{animation:rise var(--reveal-duration) var(--reveal-ease) backwards}
+ .headshot{animation:face 1.6s .18s var(--reveal-ease) backwards}
  .title,.profile{animation-delay:.32s}
- .section-head h2 em{display:inline-block;transition:opacity .52s .12s,translate .72s var(--ease) .12s}
- .section-head.pending h2 em{opacity:0;translate:0 .32em}
+ .section-head h2 em{display:inline-block;transition:opacity .92s ease .18s,translate 1.2s var(--reveal-ease) .18s}
+ .section-head.pending h2 em{opacity:0;translate:0 .28em;transition:none}
  /* Reveal each row in reading order. Keep hover transitions independent. */
  #work .project.pending:not(:focus-within){opacity:0;transition:none}
- .project.entering{animation:project-in .74s var(--ease) var(--stagger,0s) backwards}
+ .project.entering{animation:project-in 1.32s var(--reveal-ease) var(--stagger,0s) backwards}
  .project.entering:focus-within{animation-duration:0s;animation-delay:0s}
  @keyframes project-in{from{opacity:0;translate:0 30px}to{translate:0 0}}
  @media(min-width:901px){
-  .project:nth-child(3n+2){--stagger:90ms}
-  .project:nth-child(3n){--stagger:180ms}
+  .project:nth-child(3n+2){--stagger:145ms}
+  .project:nth-child(3n){--stagger:290ms}
  }
  @media(min-width:761px) and (max-width:900px){
-  .project:nth-child(even){--stagger:90ms}
+  .project:nth-child(even){--stagger:145ms}
  }
- [data-rise]{transition:translate .95s var(--ease),opacity .83s,filter .82s;transition-delay:var(--delay,0s)}
- [data-rise].pending:not(:focus-within){opacity:0;translate:0 36px;filter:blur(12px)}
+ [data-rise]{transition:translate var(--reveal-duration) var(--reveal-ease),opacity 1.16s ease;transition-delay:var(--delay,0s)}
+ [data-rise].pending:not(:focus-within){opacity:0;translate:0 26px;transition:none}
+ [data-rise]:focus-within{transition:none}
+ /* The photo and each block of copy enter independently, including when stacked. */
+ .hire-portrait img{transition:scale 1.85s var(--reveal-ease)}
+ .hire-portrait.pending img{scale:1.055;transition:none}
+ .hire h2{--delay:.1s}
+ .hire p{--delay:.22s}
+ .hire p+p{--delay:.36s}
+ .hire .actions{--delay:.5s}
+ .hire p span{transition:opacity .76s ease-out var(--word-delay)}
+ .hire p.pending span{opacity:.35;transition:none}
+ @media(max-width:760px){
+  .hire h2,.hire p{--delay:0s}
+  .hire p+p{--delay:.08s}
+  .hire .actions{--delay:.16s}
+ }
 }
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{animation:none!important;transition:none!important}

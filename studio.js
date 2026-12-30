@@ -39,6 +39,18 @@ for(const p of all('.bio')){
     p.append(span);words.push(span);
   }
 }
+// Let the first paragraph become legible progressively even if scrolling pauses.
+if(!reduce.matches && 'IntersectionObserver' in window){
+  const copy=$('.hire p');
+  const parts=copy.textContent.split(/(\s+)/);
+  copy.replaceChildren(...parts.map((word,i)=>{
+    if(i%2)return word;
+    const span=document.createElement('span');
+    span.textContent=word;
+    span.style.setProperty('--word-delay',Math.round(850*i/parts.length)+'ms');
+    return span;
+  }));
+}
 if('IntersectionObserver' in window){
   const entry=new IntersectionObserver(entries=>{
     entries.forEach(e=>{
@@ -169,7 +181,7 @@ function showStory(index){
     panels[index].animate([
       {opacity:.4,transform:'translateY('+direction*14+'px) rotateX('+direction*-12+'deg)'},
       {opacity:1,transform:'none'}
-    ],{duration:390,easing:'cubic-bezier(.22,.75,.24,1)'});
+    ],{duration:680,easing:'cubic-bezier(.22,.62,.26,1)'});
   }
   showing=index;
 }
@@ -232,7 +244,7 @@ function paint(){
   nameLayer.style.transform='translateY('+shift*.18+'px)';
   portrait.style.transform='translate(-50%,'+shift*-.05+'px)';
   const r=read.getBoundingClientRect();
-  const lit=reduce.matches?words.length:Math.round(words.length*clamp((h*.92-r.top)/(r.height*.92+h*.17)));
+  const lit=reduce.matches?words.length:Math.round(words.length*clamp((h*.92-r.top)/(r.height+h*.26)));
   words.forEach((span,i)=>span.classList.toggle('unread',i>=lit));
   for(const {a,node} of links){
     const box=node.getBoundingClientRect();
