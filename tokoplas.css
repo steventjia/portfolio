@@ -48,8 +48,8 @@
 .progress-note em{display:block}
 .progress-note p{color:var(--ink);font:clamp(19px,1.65vw,26px)/1.45 Rounded;max-width:54ch}
 .shots.catalogue{grid-template-columns:minmax(0,1fr)}
-.viewerbody:has(img[src$="homepage-full.webp"]) img{flex:none;max-height:none;width:min(1120px,100%);height:auto;margin:auto}
-.viewerbody.zoom:has(img[src$="homepage-full.webp"]) img{width:max(120%,1400px);max-height:none;max-width:none}
+.viewerbody:has(img[src*="homepage-full.webp"]) img{flex:none;max-height:none;width:min(1120px,100%);height:auto;margin:auto}
+.viewerbody.zoom:has(img[src*="homepage-full.webp"]) img{width:max(120%,1400px);max-height:none;max-width:none}
 #works .jump{min-height:clamp(39px,5.9vh,58px)}
 .performance{position:relative;display:block;border-radius:16px;overflow:hidden;background:var(--base)}
 .performance img{width:100%;height:auto;transition:transform .7s var(--ease)}
