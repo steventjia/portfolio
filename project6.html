@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1e1e1e">
-<meta name="description" content="Steven Tjia on designing Tokoplas 2.0, a B2B petrochemical marketplace for web and mobile, from bulk orders and financing to Poly AI.">
-<title>Tokoplas · Designing for B2B commerce | Steven Tjia</title>
+<meta name="description" content="Steven Tjia’s ongoing redesign of Tokoplas, a B2B e-commerce platform for petrochemicals. See the original screens, the 2.0 design system and selected work in progress.">
+<title>Tokoplas · Designing for B2B e-commerce | Steven Tjia</title>
 <link rel="icon" href="media/avatar.png?v=74edaf2bbf">
 <link rel="stylesheet" href="studio.css?v=913334446c">
 <link rel="stylesheet" href="study.css">
 <link rel="stylesheet" href="layout.css?v=97469e45e4">
-<link rel="stylesheet" href="tokoplas.css">
+<link rel="stylesheet" href="tokoplas.css?v=cf9f309f30">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -33,7 +33,7 @@
     <div class="lead">
       <div class="place"><span class="flag"></span> Indonesia</div>
       <h1>Toko<em>plas</em></h1>
-      <p>Designing for B2B commerce</p>
+      <p>Designing for B2B e-commerce</p>
       <a class="inline" href="#works">Explore the designs <span aria-hidden="true">↘</span></a>
     </div>
     <div class="product">
@@ -50,12 +50,11 @@
           <circle cx="578" cy="43" r="4" fill="#eac18f"/>
         </svg>
       </div>
-      <button class="mock" data-view type="button" aria-label="Enlarge Tokoplas cover">
+      <button class="mock" data-view type="button" aria-label="View the full Tokoplas 2.0 homepage">
         <span class="laptop">
-          <span class="display"><span class="screen"><img width="1440" height="815" fetchpriority="high" alt="Tokoplas product specifications and bulk order panel" src="media/tp/product.webp"></span></span>
+          <span class="display"><span class="screen"><img width="1440" height="944" fetchpriority="high" alt="Tokoplas 2.0 homepage with a market ticker, resin prices and search" src="media/tp/homepage.webp" data-full="media/tp/homepage-full.webp"></span></span>
           <span class="base"></span>
         </span>
-        <span class="phone"><img src="media/tp/dashboard.webp" data-full="media/tokoplas.webp" width="375" height="812" alt="Tokoplas on web and mobile" fetchpriority="high"></span>
       </button>
     </div>
   </div>
@@ -63,17 +62,32 @@
 <section class="wrap story" id="overview">
   <div class="pair">
     <h2 class="label">Lead UI/UX Designer · 2025–Present</h2>
-    <p class="bio">A buyer looking for plastic resin needs more than a price per kilogram. Can the seller deliver to their region? Does a larger order qualify for a different price? Can they pay later? At Tokoplas, I led the 2.0 redesign to bring those decisions into the buying process on web and mobile.</p>
+    <p class="bio">I joined Tokoplas in 2025 to lead the redesign of a B2B e-commerce platform for petrochemicals. My challenge was to give buyers a clearer picture of the market while our team kept shipping features for the existing platform.</p>
   </div>
 </section>
 <section class="wrap contrast">
-  <div class="moment">
-    <div data-rise><h2>One order, <em>several teams</em></h2>
-      <p>A price tier that a buyer sees on a product page starts with a seller setting a rate for a region. A financing request becomes a task for a reviewer. A delivery becomes a reminder for a sales rep.</p>
-      <p>My role covered both sides of these handoffs. I designed the customer portal and the tools that sellers, sales reps and financing partners use to keep orders moving.</p></div>
-    <div data-rise><button class="photo" data-view type="button" aria-label="Enlarge · The Tokoplas team at the office"><img src="media/tokoplas-team.webp" alt="The Tokoplas team at the office" width="1440" height="810" loading="lazy" decoding="async"><span class="enlarge" aria-hidden="true">⤢</span></button></div>
+  <div class="moment" id="problems">
+    <div data-rise>
+      <h2>The problems <em>when I joined the company</em></h2>
+      <p>When I joined Tokoplas, the homepage, catalogue and registration form each had their own visual language. Button styles, spacing and colours changed from screen to screen, making the brand hard to recognise across the buying journey.</p>
+      <p>The homepage led with promotions. For a B2B e-commerce platform, I wanted a stronger identity built around a question buyers ask every day. What’s happening to resin prices?</p>
+    </div>
+    <div class="legacy" data-rise>
+      <button type="button" class="photo" data-view aria-label="Enlarge · Tokoplas 1.0 homepage with promotions and featured sellers"><img src="media/tp/v1-homepage.webp" width="1409" height="695" alt="Tokoplas 1.0 homepage with promotions and featured sellers" loading="lazy" decoding="async"><span class="enlarge" aria-hidden="true">⤢</span></button>
+      <button type="button" class="photo" data-view aria-label="Enlarge · Tokoplas 1.0 product catalogue and category filters"><img src="media/tp/v1-catalogue.webp" width="1393" height="581" alt="Tokoplas 1.0 product catalogue and category filters" loading="lazy" decoding="async"><span class="enlarge" aria-hidden="true">⤢</span></button>
+      <button type="button" class="photo" data-view aria-label="Enlarge · Tokoplas 1.0 company registration form"><img src="media/tp/v1-registration.webp" width="1413" height="699" alt="Tokoplas 1.0 company registration form" loading="lazy" decoding="async"><span class="enlarge" aria-hidden="true">⤢</span></button>
+      <p>Tokoplas 1.0 · Homepage, catalogue and registration</p>
+    </div>
   </div>
   <div class="moment reverse">
+    <div data-rise>
+      <h2>Balancing <em>two versions</em></h2>
+      <p>I led the Tokoplas 2.0 rebrand and rebuilt the design system while continuing to deliver 1.0 work. Internal projects and last-minute requests often had shorter timelines than the redesign.</p>
+      <p>For each request, I had to decide what could ship with the existing components and what needed a new pattern. I presented those trade-offs to stakeholders and showed how each flow would fit into 2.0.</p>
+    </div>
+    <div data-rise><button type="button" class="photo" data-view aria-label="Enlarge · The Tokoplas team together at the office"><img src="media/tp/office.webp" width="1680" height="1260" alt="The Tokoplas team together at the office" loading="lazy" decoding="async"><span class="enlarge" aria-hidden="true">⤢</span></button></div>
+  </div>
+  <div class="moment">
     <div data-rise><h2>Building the <em>2.0 design system</em></h2>
       <p>I reviewed the 1.0 library, kept components that still worked and refined the ones that needed clearer states. Where a flow needed a new pattern, I added it to the system so the next designer could reuse it.</p>
       <p>For example, a desktop buyer can check quantity tiers beside the product. On mobile, I moved that choice into a bottom sheet. Both versions keep the quantity control with the same two actions, “Request a Quote” and “Add to Truck”.</p>
@@ -82,6 +96,10 @@
   </div>
 </section>
 <section class="workzone" id="works">
+  <div class="wrap progress-note" data-rise>
+    <h2>Tokoplas 2.0 <em>in progress</em></h2>
+    <p>The redesign is still underway. Here’s a selection of the work so far, alongside projects I delivered in the 1.0 style while we prepared for the transition.</p>
+  </div>
   <div class="wrap collection">
     <aside class="index"><h2>The <em>designs</em></h2><div role="navigation" aria-label="Tokoplas gallery">
     <a href="#portal" class="jump"><span>01</span>Customer portal</a>
@@ -95,10 +113,11 @@
     </div></aside>
     <div class="boards">
     <figure id="portal" data-rise>
-      <figcaption><span>01</span> Buying in bulk on Tokoplas 2.0</figcaption>
-      <p>Buyers can narrow the catalogue by grade, manufacturer and seller. On the product page, I put technical documents beside the material and kept the order panel in view so buyers can check a specification before committing to a quantity.</p>
-      <div class="shots wide">
-<button class="photo" data-view type="button" aria-label="Enlarge · Market prices and search on the customer homepage"><img src="media/tp/market.webp" alt="Market prices and search on the customer homepage" width="1440" height="795" loading="lazy" decoding="async"><span class="enlarge" aria-hidden="true">⤢</span></button>
+      <figcaption><span>01</span> From market prices to a bulk order</figcaption>
+      <p>I gave the new homepage a market ticker and five price charts. A buyer can check the direction of resin prices, then use the search bar to look up a specific grade or manufacturer.</p>
+      <button class="photo" data-view type="button" aria-label="View the full Tokoplas 2.0 homepage"><img src="media/tp/homepage.webp" data-full="media/tp/homepage-full.webp" alt="Tokoplas 2.0 market overview and resin search" width="1440" height="944" loading="lazy" decoding="async"><span class="enlarge" aria-hidden="true">⤢</span></button>
+      <p>Buyers can filter the catalogue by grade, manufacturer and seller. On the product page, the technical documents sit alongside the order panel so buyers can check a specification before choosing a quantity.</p>
+      <div class="shots wide catalogue">
 <button class="photo" data-view type="button" aria-label="Enlarge · Product filters, regions and starting prices"><img src="media/tp/catalogue.webp" alt="Product filters, regions and starting prices" width="1680" height="895" loading="lazy" decoding="async"><span class="enlarge" aria-hidden="true">⤢</span></button>
 </div><div class="shots split">
 <button class="photo" data-view type="button" aria-label="Enlarge · Product details, certificates and price tiers"><img src="media/tp/product.webp" alt="Product details, certificates and price tiers" width="1440" height="815" loading="lazy" decoding="async"><span class="enlarge" aria-hidden="true">⤢</span></button>
@@ -135,7 +154,8 @@
     </figure>
     <figure id="review" data-rise>
       <figcaption><span>05</span> What the reviewer sees</figcaption>
-      <p>On the other side of the application, a reviewer needs to know which cases are waiting and why. I used status filters to separate the queue by stage. Opening a case brings the documents, requested amount and term into one view for a decision.</p>
+      <p><strong>Financing portal · Tokoplas 1.0.</strong> The team needed this portal on short notice, so I used the existing 1.0 styles and planned a visual refresh as part of 2.0.</p>
+      <p>Reviewers can filter applications by stage, then open a case to check the documents, requested credit limit and repayment term together.</p>
       <div class="shots wide">
 <button class="photo" data-view type="button" aria-label="Enlarge · Financing applications grouped by review status"><img src="media/tp/queue.webp" alt="Financing applications grouped by review status" width="1440" height="810" loading="lazy" decoding="async"><span class="enlarge" aria-hidden="true">⤢</span></button>
 <button class="photo" data-view type="button" aria-label="Enlarge · Document review and facility request details"><img src="media/tp/check.webp" alt="Document review and facility request details" width="1440" height="810" loading="lazy" decoding="async"><span class="enlarge" aria-hidden="true">⤢</span></button>
@@ -148,7 +168,8 @@
 <button class="photo" data-view type="button" aria-label="Enlarge · Record the outcome of a customer visit"><img src="media/tp/visit.webp" alt="Record the outcome of a customer visit" width="375" height="812" loading="lazy" decoding="async"><span class="enlarge" aria-hidden="true">⤢</span></button>
 <button class="photo" data-view type="button" aria-label="Enlarge · Payment and shipping reminders"><img src="media/tp/calendar.webp" alt="Payment and shipping reminders" width="375" height="812" loading="lazy" decoding="async"><span class="enlarge" aria-hidden="true">⤢</span></button>
 <button class="photo" data-view type="button" aria-label="Enlarge · Filter shipments by delivery status"><img src="media/tp/delivery.webp" alt="Filter shipments by delivery status" width="375" height="812" loading="lazy" decoding="async"><span class="enlarge" aria-hidden="true">⤢</span></button>
-</div><p><strong>Seller app.</strong> Sellers work from the other end of the catalogue. They can check which products are active, then update a price for a specific sales area and weight range. Those are the same two variables a buyer encounters when ordering.</p><div class="shots phones seller">
+</div><p><strong>Seller mobile app · Tokoplas 1.0.</strong> A tight turnaround meant I kept the 1.0 styling for this release. The app is due for a redesign in 2.0.</p>
+      <p>Sellers can check which products are active, then set prices for each sales area and weight range. Those choices determine the price tiers buyers see when they order.</p><div class="shots phones seller">
 <button class="photo" data-view type="button" aria-label="Enlarge · Seller dashboard and inventory shortcuts"><img src="media/tp/seller.webp" alt="Seller dashboard and inventory shortcuts" width="750" height="1624" loading="lazy" decoding="async"><span class="enlarge" aria-hidden="true">⤢</span></button>
 <button class="photo" data-view type="button" aria-label="Enlarge · Product availability controls"><img src="media/tp/inventory.webp" alt="Product availability controls" width="750" height="1624" loading="lazy" decoding="async"><span class="enlarge" aria-hidden="true">⤢</span></button>
 <button class="photo" data-view type="button" aria-label="Enlarge · Edit tier prices by sales region"><img src="media/tp/pricing.webp" alt="Edit tier prices by sales region" width="750" height="1624" loading="lazy" decoding="async"><span class="enlarge" aria-hidden="true">⤢</span></button>
@@ -164,7 +185,8 @@
     </figure>
     <figure id="malaysia" data-rise>
       <figcaption><span>08</span> Launching in Malaysia</figcaption>
-      <p>The Malaysia rollout began before the 2.0 revamp, so I worked with Tokoplas 1.0 assets. I kept the existing navigation and page structure, then adapted the storefront for local buyers with a Kuala Lumpur delivery location, MYR pricing and a regional introduction to the marketplace.</p>
+      <p><strong>Malaysia landing page · Tokoplas 1.0.</strong> The Malaysia launch came up at short notice, before the 2.0 revamp began. I used 1.0 assets to meet the deadline, with a redesign planned for 2.0.</p>
+      <p>I kept the familiar navigation and adapted the storefront for Malaysian buyers with a Kuala Lumpur delivery location, MYR pricing and a regional introduction to Tokoplas.</p>
       <div class="shots wide">
 <button class="photo" data-view type="button" aria-label="Enlarge · Malaysia storefront with the local currency and delivery destination"><img src="media/tp/malaysia.webp" alt="Malaysia storefront with the local currency and delivery destination" width="1440" height="805" loading="lazy" decoding="async"><span class="enlarge" aria-hidden="true">⤢</span></button>
 <button class="photo" data-view type="button" aria-label="Enlarge · Company story on the Malaysia website"><img src="media/tp/story.webp" alt="Company story on the Malaysia website" width="1440" height="970" loading="lazy" decoding="async"><span class="enlarge" aria-hidden="true">⤢</span></button>
@@ -172,7 +194,23 @@
     </figure>
     </div>
   </div>
-  <div class="wrap ending"><a class="inline" href="index.html#work"><span aria-hidden="true">←</span> Back to projects</a></div>
+</section>
+<section class="wrap birthday" id="birthday" aria-labelledby="birthday-title">
+  <div class="moment">
+    <div data-rise>
+      <h2 id="birthday-title">A song for <em>our CEO</em></h2>
+      <p>At our CEO’s 50th birthday celebration, I picked up my guitar and sang for him. My colleagues usually see me presenting designs. That evening, I got to share what I do as a musician.</p>
+      <a class="inline" href="https://www.youtube.com/watch?v=sgbuZ4MIR10">Watch the performance on YouTube <span aria-hidden="true">→</span></a>
+    </div>
+    <div data-rise class="memories">
+      <a class="performance" href="https://www.youtube.com/watch?v=sgbuZ4MIR10" aria-label="Watch Steven perform for the CEO’s 50th birthday on YouTube">
+        <img loading="lazy" decoding="async" src="media/tp/performance.webp" width="1680" height="945" alt="Steven holding his guitar at the birthday celebration">
+        <span class="play" aria-hidden="true"></span>
+      </a>
+      <button type="button" class="photo" data-view aria-label="Enlarge · The Tokoplas team celebrating our CEO’s 50th birthday"><img src="media/tp/celebration.webp" width="1680" height="1260" alt="The Tokoplas team celebrating our CEO’s 50th birthday" loading="lazy" decoding="async"><span class="enlarge" aria-hidden="true">⤢</span></button>
+    </div>
+  </div>
+  <div class="ending"><a class="inline" href="index.html#work"><span aria-hidden="true">←</span> Back to projects</a></div>
 </section>
 </main>
 <dialog aria-label="Image viewer" data-lenis-prevent>
