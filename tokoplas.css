@@ -36,7 +36,22 @@
 .boards figure[data-rise].pending{translate:none}
 #malaysia .wide{grid-template-columns:minmax(0,1fr)}
 /* Market overview, then the original 1.0 screens and the people behind the work. */
-.panorama .laptop{width:99%;height:99%;left:1%;top:0}
+/* Three independent targets share the same perspective and image viewer. */
+.panorama .product{aspect-ratio:1.59}
+.panorama .mock{position:absolute;left:6%;top:1%;width:85%}
+.panorama .laptop{width:100%;height:100%;left:0;top:0}
+.tp-device{position:absolute;cursor:zoom-in;background:linear-gradient(135deg,#3e3c3a,#090808 28%,#171617);box-shadow:0 0 0 1px #dbc7afaa,0 12px 24px #0904046b,inset 0 1px 2px #ffffff60;transition:transform .9s var(--ease)}
+.tp-device img{width:100%;height:auto}
+.tp-tablet{width:41%;left:0;bottom:0;padding:1.2% 1.05%;border-radius:4.8% / 8%;transform:rotateY(6deg) rotateZ(2.5deg)}
+.tp-tablet img{border-radius:2% / 3.5%}
+.tp-mobile{width:17.9%;right:-.5%;bottom:5%;padding:.74%;border-radius:17% / 8.2%;transform:rotateY(-6deg) rotateZ(4deg)}
+.tp-mobile img{border-radius:14.6% / 6.75%}
+.tp-mobile:after{content:"";position:absolute;width:27%;height:3.5%;left:36.5%;top:3.5%;border-radius:100px;background:#080809}
+@media(prefers-reduced-motion:no-preference){
+ .tp-device{animation:rise var(--reveal-duration) .4s var(--reveal-ease) backwards}
+ .tp-mobile{animation-delay:.52s}
+ .tp-device:is(:hover,:focus-visible){transform:translateY(-4%) rotateY(0) rotateZ(0) scale(1.04)}
+}
 .panorama .screen img{position:absolute;inset:0;width:100%;height:auto;max-width:none}
 .legacy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
 .legacy .photo:first-child,.legacy p{grid-column:1/-1}
