@@ -43,7 +43,8 @@ main:has(.project-3,.project-4) .feature{max-width:780px}
 .boards,.stories,.read,.lead,.product,.service>*{min-width:0}
 @media(max-width:1080px){
  .profile{right:0}.profile a{font-size:12px}.title h1{font-size:3.3vw}.hero{height:clamp(620px,77svh,730px)}
- .pass{width:164px}.top .pill{font-size:14px;gap:9px;padding-left:13px}
+ .top,.performance{--cta-size:14px}
+ .pass{width:164px}.top .pill{font-size:var(--cta-size);gap:9px;padding-left:13px}
  .nav-toggle{display:flex;align-items:center;gap:10px;margin-left:auto;margin-right:14px;font-size:14px;border-radius:36px;padding:10px 16px;background:#17110dcc;border:1px solid var(--edge)}
  .nav-toggle span{width:14px;height:7px;border-block:1px solid}
  .top{height:80px}.scrolled .top{height:70px}
@@ -61,8 +62,7 @@ main:has(.project-3,.project-4) .feature{max-width:780px}
  .section-head{margin-bottom:30px}
  .tools{max-width:100%}
  .pin>.wrap{width:100%}.pinned .pin>.wrap{width:var(--page)}
- .signoff h2{font-size:5.8vw}
- .orbit{width:26%;margin-right:3%}
+ .orbit{width:24%;margin-right:3%}
 }
 @media(max-width:900px){
  .service{grid-template-columns:42% 54%}.service h3{font-size:22px;gap:10px}
@@ -116,7 +116,6 @@ main:has(.project-3,.project-4) .feature{max-width:780px}
  .steps{grid-template-columns:1fr}
  .section-head{align-items:baseline;flex-wrap:wrap;gap:8px}
  h2{font-size:clamp(28px,7vw,36px)}
- #journey .section-head>span{font-size:13px}
  .stops{display:flex;overflow:auto;gap:8px;scrollbar-width:thin;padding:4px 0 12px}
  .stops button,.stops button:is(:hover,[aria-selected=true]){flex:0 0 auto;border:1px solid var(--edge);border-radius:14px;padding:10px 14px;display:block;width:auto}
  .stops span{display:block;font-size:15px}.stops button:after{display:none}
@@ -127,9 +126,9 @@ main:has(.project-3,.project-4) .feature{max-width:780px}
  .hire h2{font-size:clamp(24px,6.5vw,34px)}
  .actions{font-size:14px}
  .signoff,.bottom,.lower{flex-direction:column;align-items:flex-start;gap:22px}
- .signoff h2{font-size:clamp(36px,8vw,56px)}.orbit{width:205px;margin:auto}
+ .signoff h2{font-size:clamp(31px,6.5vw,40px)}.orbit{width:175px;margin:auto}
  .bottom{align-items:center;gap:20px}.bottom .social{order:-1}
- .lower{padding:24px 0}.email{font-size:18px}
+ .lower{padding:24px 0}.email{font-size:16px}
  .stage{height:auto;grid-template-columns:100%;padding:80px 0 52px;gap:28px}
  .return{position:relative;top:auto;font-size:13px}.place{font-size:14px}.country{font-size:20px}
  .stage .lead h1{font-size:clamp(40px,12vw,70px);margin-block:10px}
@@ -146,7 +145,7 @@ main:has(.project-3,.project-4) .feature{max-width:780px}
  .viewerbody.zoom img,.viewerbody.mac-view.zoom .viewer-frame{width:max(180%,800px)}
  .qa summary{font-size:20px;gap:10px}.qa p{font-size:15px}
 }
-@media(max-width:370px){.title h1{font-size:25px}.title .inline{font-size:11px}.brand{font-size:13px}.nav-toggle{margin-right:6px;padding:8px 10px}.signoff h2{font-size:32px}}
+@media(max-width:370px){.title h1{font-size:25px}.title .inline{font-size:11px}.brand{font-size:13px}.nav-toggle{margin-right:6px;padding:8px 10px}.signoff h2{font-size:29px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.milestone{transform:none!important}}
 
 @media(max-width:440px){

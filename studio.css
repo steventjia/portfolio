@@ -1,6 +1,6 @@
 @font-face{font-family:Rounded;src:url("media/rounded.woff2") format("woff2");font-display:swap}
 @font-face{font-family:Text;src:url("media/text.woff2") format("woff2");font-display:swap}
-:root{color-scheme:dark;--base:#131210;--process-bg:#251d18;--ink:#fffaf3;--accent:#e1a877;--gold:#c3936d;--muted:#b9b4af;--edge:#ffffff24;--ease:cubic-bezier(.2,.88,.25,1);--page:min(89vw,1280px);--pad:calc((100% - var(--page))/2);background:var(--base);color:var(--ink)}
+:root{--cta-size:15px;color-scheme:dark;--base:#131210;--process-bg:#251d18;--ink:#fffaf3;--accent:#e1a877;--gold:#c3936d;--muted:#b9b4af;--edge:#ffffff24;--ease:cubic-bezier(.2,.88,.25,1);--page:min(89vw,1280px);--pad:calc((100% - var(--page))/2);background:var(--base);color:var(--ink)}
 *{box-sizing:border-box}
 body,figure,blockquote,p,h1,h2,h3,ol,ul{margin:0}
 body{font:16px/1.6 Text,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -37,7 +37,7 @@ nav .nav-divider{flex:0 0 1px;height:18px;margin-inline:5px 6px;background:var(-
 nav .resume{color:var(--accent)}
 nav a:is(:hover,[aria-current]){color:#18120f;background:#fffaf4}
 nav .resume:is(:hover,:focus-visible){background:var(--accent);color:#20150d}
-.pill,.hire .btn{display:inline-flex;position:relative;gap:20px;padding:6px 6px 6px 21px;background:var(--accent);color:#20150d;border-radius:60px;font-size:15px;font-weight:650;isolation:isolate;overflow:hidden;transition:transform .42s var(--ease),box-shadow .42s}
+.pill,.hire .btn{display:inline-flex;position:relative;gap:20px;padding:6px 6px 6px 21px;background:var(--accent);color:#20150d;border-radius:60px;font-size:var(--cta-size);font-weight:650;isolation:isolate;overflow:hidden;transition:transform .42s var(--ease),box-shadow .42s}
 .arrow{display:inline-grid;place-items:center;border-radius:50%;font:20px/1 Text,sans-serif;width:36px;height:36px;background:#141312;color:white;transition:transform .4s var(--ease),color .3s,background .3s}
 .pill:before,.hire .btn:before{content:"";position:absolute;inset:-1px;transform:translateX(-120%) skewX(-25deg);background:linear-gradient(90deg,transparent,#fff9,transparent);z-index:-1}
 .pill:hover,.hire .btn:hover{transform:translateY(-3px);box-shadow:0 13px 36px -14px var(--gold)}
@@ -199,9 +199,8 @@ h1{font-size:clamp(32px,3.34vw,48px);letter-spacing:-.03em;text-shadow:0 2px 24p
 .project:is(:hover,:focus-visible) .arrow,.to-top:hover{background:var(--accent);color:#150e09}
 #journey{border-top:1px solid var(--edge);padding-top:clamp(42px,6vh,80px)}
 #journey .section-head{margin-bottom:36px}
-#journey .section-head>span{color:var(--muted)}
 .career.interactive{display:grid;grid-template-columns:41% 51%;gap:8%;align-items:start}
-.stops button{width:100%;display:grid;grid-template-columns:33% 1fr 26px;text-align:left;align-items:center;color:var(--muted);border-top:1px solid var(--edge);min-height:clamp(57px,8vh,70px);transition:color .3s,padding .4s var(--ease)}
+.stops button{width:100%;display:grid;grid-template-columns:max(33%,114px) 1fr 26px;text-align:left;align-items:center;color:var(--muted);border-top:1px solid var(--edge);min-height:clamp(57px,8vh,70px);transition:color .3s,padding .4s var(--ease)}
 .stops button:last-child{border-bottom:1px solid var(--edge)}
 .stops time{font-size:14px;letter-spacing:-.035em}
 .stops span{font-size:clamp(18px,1.55vw,26px)}
@@ -266,16 +265,17 @@ figcaption span{display:block;font-size:14px;color:var(--muted)}
 #dots [aria-pressed=true]:after{background:var(--accent)}
 footer{padding-top:clamp(50px,4vw,82px);background:radial-gradient(ellipse at 76% 103%,#503021,transparent 63%),#16110e;overflow:clip}
 .signoff{position:relative;display:flex;align-items:center;justify-content:space-between;padding-bottom:32px}
-.signoff h2{font-size:clamp(58px,5.55vw,88px);line-height:1.01;letter-spacing:-.03em}
-.orbit{position:relative;margin-right:6%;width:clamp(260px,23vw,352px);aspect-ratio:1.23;isolation:isolate}
+.signoff h2{font-size:clamp(40px,3.8vw,58px);line-height:1.01;letter-spacing:-.03em}
+.orbit{position:relative;margin-right:6%;width:clamp(210px,19vw,290px);aspect-ratio:1.23;isolation:isolate}
 .orbit img{position:absolute;inset:0;margin:auto;width:auto;height:100%;filter:drop-shadow(0 12px 15px #09040270);transition:transform .75s var(--ease)}
 .ring{position:absolute;inset:56% 0 16%;border:1px solid #e1a87772;border-radius:50%;transform:rotate(-17deg);transition:transform .8s var(--ease)}
 .ring:before,.ring:after{content:'';position:absolute;background:#ffd4a2;width:6px;aspect-ratio:1;top:12%;left:15%;border-radius:50%;box-shadow:0 0 10px 2px #ffb46fbb}
 .ring:after{top:74%;left:91%;width:4px}
 .orbit:hover .ring{transform:rotate(14deg)}
 .orbit:hover img{transform:translateY(-9px) rotate(-5deg) scale(1.04)}
-.lower{padding:34px 0 45px;border-top:1px solid var(--edge)}
-.email{font-size:clamp(20px,1.8vw,29px);margin-bottom:8px}
+footer .lower p{margin:0}
+.lower{padding:30px 0 36px;border-top:1px solid var(--edge)}
+.email{font-size:clamp(17px,1.35vw,21px);margin-bottom:8px}
 .bottom{padding:28px 0;border-top:1px solid var(--edge);font-size:14px}
 .social{gap:30px}
 .social img{width:24px;height:24px;object-fit:contain;transition:transform .35s}
@@ -288,6 +288,20 @@ footer{padding-top:clamp(50px,4vw,82px);background:radial-gradient(ellipse at 76
  .word,.salute,.title,.profile,.reveal{animation:rise .95s var(--ease) backwards}
  .headshot{animation:face 1.05s .16s var(--ease) backwards}
  .title,.profile{animation-delay:.32s}
+ .section-head h2 em{display:inline-block;transition:opacity .52s .12s,translate .72s var(--ease) .12s}
+ .section-head.pending h2 em{opacity:0;translate:0 .32em}
+ /* Reveal each row in reading order. Keep hover transitions independent. */
+ #work .project.pending:not(:focus-within){opacity:0;transition:none}
+ .project.entering{animation:project-in .74s var(--ease) var(--stagger,0s) backwards}
+ .project.entering:focus-within{animation-duration:0s;animation-delay:0s}
+ @keyframes project-in{from{opacity:0;translate:0 30px}to{translate:0 0}}
+ @media(min-width:901px){
+  .project:nth-child(3n+2){--stagger:90ms}
+  .project:nth-child(3n){--stagger:180ms}
+ }
+ @media(min-width:761px) and (max-width:900px){
+  .project:nth-child(even){--stagger:90ms}
+ }
  [data-rise]{transition:translate .95s var(--ease),opacity .83s,filter .82s;transition-delay:var(--delay,0s)}
  [data-rise].pending:not(:focus-within){opacity:0;translate:0 36px;filter:blur(12px)}
 }

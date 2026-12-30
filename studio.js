@@ -43,11 +43,16 @@ if('IntersectionObserver' in window){
   const entry=new IntersectionObserver(entries=>{
     entries.forEach(e=>{
       if(!e.isIntersecting)return;
-      e.target.classList.remove('pending');
+      const el=e.target;
+      if(el.matches('.project.pending')&&!reduce.matches){
+        el.classList.add('entering');
+        el.addEventListener('animationend',()=>el.classList.remove('entering'),{once:true});
+      }
+      el.classList.remove('pending');
       entry.unobserve(e.target);
     });
   },{rootMargin:'0px 0px -4% 0px'});
-  all('[data-rise],.service-preview').forEach(el=>{
+  all('[data-rise],.service-preview,.track .project').forEach(el=>{
     if(el.getBoundingClientRect().top>=innerHeight*.97)el.classList.add('pending');
     entry.observe(el);
   });
