@@ -15,7 +15,7 @@ setTime();setInterval(setTime,15000);
 const greetings=['Halo','Hello','Hoi'], greeting=$('.salute b');
 let phrase=0;
 function type(){
-  if(reduce.matches || document.hidden || scrollY>innerHeight){setTimeout(type,2000);return}
+  if(reduce.matches || document.hidden || document.documentElement.classList.contains('welcoming') || scrollY>innerHeight){setTimeout(type,2000);return}
   let word=greetings[phrase],pos=word.length;
   phrase=(phrase+1)%greetings.length;
   function tick(){
@@ -289,7 +289,7 @@ function finishDeal(){
 function syncOpening(){
   if(!pass.hasAttribute('data-deal'))return;
   if(reduce.matches || !turn.animate){finishDeal();return}
-  if(document.hidden || !cardInView){
+  if(document.documentElement.classList.contains('welcoming') || document.hidden || !cardInView){
     opening?.pause();
     return;
   }
@@ -310,6 +310,7 @@ if('IntersectionObserver' in window){
   },{threshold:[0,.7]});
   watcher.observe(pass);
 }else cardInView=true;
+window.addEventListener('portfolio-enter',syncOpening,{once:true});
 document.addEventListener('visibilitychange',syncOpening);
 syncOpening();
 pass.addEventListener('click',()=>{

@@ -32,3 +32,57 @@
   .top .nav-toggle{font-size:0;gap:0;width:36px;height:36px;justify-content:center}
   .top .brand{font-size:12px;gap:5px}
 }
+
+/* The first visit starts with a single gesture for audible playback. */
+html.welcoming,html.welcoming body{overflow:hidden;overscroll-behavior:none}
+.welcoming .hero :is(.salute,.word,.title,.profile,.headshot,.salute i){animation-play-state:paused}
+#welcome:not([open]){display:none}
+#welcome{
+  position:fixed;inset:0;margin:0;padding:0;border:0;
+  width:100%;max-width:none;height:100%;max-height:none;
+  color:var(--ink);background:radial-gradient(ellipse 56% 66% at 50% 43%,#2d1e16 0%,#191410 49%,transparent 85%),#110f0e;
+  overflow:auto;overscroll-behavior:contain;isolation:isolate;
+}
+#welcome::backdrop{background:transparent}
+.welcome-content{
+  min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;padding:32px 16px 44px;
+}
+.welcome-art{width:clamp(226px,min(76vw,38svh),320px);aspect-ratio:320/214;position:relative}
+.welcome-portrait{
+  position:absolute;inset:5.15% 20%;border-radius:50%;overflow:hidden;
+  background:radial-gradient(circle at 44% 27%,#edba86,#bc7c4d 56%,#62351e);
+  box-shadow:0 0 0 1px #ffdbab4f,0 16px 70px #a151203d;
+}
+.welcome-portrait img{
+  position:absolute;max-width:none;left:-9%;width:184%;height:auto;top:7%;
+  filter:sepia(.14) contrast(1.04);
+}
+.welcome-art svg{position:absolute;inset:0;width:100%;height:100%;color:#ffdaad}
+#welcome-title{font:700 clamp(48px,min(6.2vw,9svh),78px)/1.12 Rounded,sans-serif;letter-spacing:-.055em;margin-top:clamp(16px,2.3svh,26px)}
+.welcome-content p{font-size:clamp(15px,1.35vw,19px);color:#cfbfb3;margin-top:9px;letter-spacing:-.01em}
+.welcome-content .pill{margin-top:clamp(30px,5svh,52px)}
+.welcome-content .pill:is(:hover,:focus-visible) .arrow{transform:rotate(45deg)}
+@media(max-width:650px){
+  #welcome{background:radial-gradient(ellipse 82% 49% at 50% 42%,#302017,transparent 92%),#110f0e}
+  .welcome-content{--cta-size:14px}
+}
+@media(max-height:520px){
+  .welcome-content{padding-block:14px}
+  .welcome-art{width:clamp(104px,42svh,210px)}
+  #welcome-title{font-size:36px;margin-top:8px}
+  .welcome-content p{font-size:14px;margin-top:4px}
+  .welcome-content .pill{margin-top:16px}
+}
+@media(prefers-reduced-motion:no-preference){
+  #welcome{transition:opacity .55s ease}
+  #welcome.leaving{opacity:0}
+  #welcome.leaving .welcome-content{transform:translateY(-14px) scale(1.025);transition:transform .55s var(--reveal-ease)}
+  .welcome-art{animation:rise 1s var(--reveal-ease) backwards}
+  #welcome-title,.welcome-content p,.welcome-content .pill{animation:rise .85s var(--reveal-ease) backwards}
+  #welcome-title{animation-delay:.08s}
+  .welcome-content p{animation-delay:.14s}
+  .welcome-content .pill{animation-delay:.2s}
+  .welcome-art svg{animation:welcome-drift 8s ease-in-out alternate infinite}
+  @keyframes welcome-drift{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+}
