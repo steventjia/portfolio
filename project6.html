@@ -7,10 +7,10 @@
 <meta name="description" content="Steven Tjia’s ongoing redesign of Tokoplas, a B2B e-commerce platform for petrochemicals. See the original screens, the 2.0 design system and selected work in progress.">
 <title>Tokoplas · Designing for B2B e-commerce | Steven Tjia</title>
 <link rel="icon" href="media/avatar.png?v=74edaf2bbf">
-<link rel="stylesheet" href="studio.css?v=913334446c">
+<link rel="stylesheet" href="studio.css?v=81b16b24ae">
 <link rel="stylesheet" href="study.css">
 <link rel="stylesheet" href="layout.css?v=97469e45e4">
-<link rel="stylesheet" href="tokoplas.css?v=cf9f309f30">
+<link rel="stylesheet" href="tokoplas.css?v=32df86330a">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -87,12 +87,12 @@
     </div>
     <div data-rise><button type="button" class="photo" data-view aria-label="Enlarge · The Tokoplas team together at the office"><img src="media/tp/office.webp" width="1680" height="1260" alt="The Tokoplas team together at the office" loading="lazy" decoding="async"><span class="enlarge" aria-hidden="true">⤢</span></button></div>
   </div>
-  <div class="moment">
+  <div class="moment" id="catalyst">
     <div data-rise><h2>Building the <em>2.0 design system</em></h2>
       <p>I reviewed the 1.0 library, kept components that still worked and refined the ones that needed clearer states. Where a flow needed a new pattern, I added it to the system so the next designer could reuse it.</p>
-      <p>For example, a desktop buyer can check quantity tiers beside the product. On mobile, I moved that choice into a bottom sheet. Both versions keep the quantity control with the same two actions, “Request a Quote” and “Add to Truck”.</p>
+      <p>In Catalyst, I defined how buttons look on hover, on press and when disabled. On mobile, the same product card can show a price, offer a “View Price” button or let buyers request a quote.</p>
     </div>
-    <div data-rise><button class="photo" data-view type="button" aria-label="Enlarge · Quantity tiers and order actions on web and mobile"><img src="media/tp/system.webp" alt="Quantity tiers and order actions on web and mobile" width="1371" height="936" loading="lazy" decoding="async"><span class="enlarge" aria-hidden="true">⤢</span></button></div>
+    <div data-rise><button class="photo" data-view type="button" aria-label="Enlarge · Catalyst button states, mobile navigation, product cards and vouchers"><img src="media/tp/catalyst.webp" alt="Catalyst button states, mobile navigation, product cards and vouchers" width="1600" height="1082" loading="lazy" decoding="async"><span class="enlarge" aria-hidden="true">⤢</span></button></div>
   </div>
 </section>
 <section class="workzone" id="works">
@@ -101,7 +101,7 @@
     <p>The redesign is still underway. Here’s a selection of the work so far, alongside projects I delivered in the 1.0 style while we prepared for the transition.</p>
   </div>
   <div class="wrap collection">
-    <aside class="index"><h2>The <em>designs</em></h2><div role="navigation" aria-label="Tokoplas gallery">
+    <aside class="index"><h2>In this <em>story</em></h2><div role="navigation" aria-label="Tokoplas gallery">
     <a href="#portal" class="jump"><span>01</span>Customer portal</a>
     <a href="#poly" class="jump"><span>02</span>Poly AI</a>
     <a href="#registration" class="jump"><span>03</span>Registration</a>
@@ -110,6 +110,7 @@
     <a href="#tools" class="jump"><span>06</span>Sales &amp; seller apps</a>
     <a href="#campaigns" class="jump"><span>07</span>Campaigns</a>
     <a href="#malaysia" class="jump"><span>08</span>Tokoplas Malaysia</a>
+    <a href="#birthday" class="jump"><span>09</span>A song for our CEO</a>
     </div></aside>
     <div class="boards">
     <figure id="portal" data-rise>
@@ -192,30 +193,33 @@
 <button class="photo" data-view type="button" aria-label="Enlarge · Company story on the Malaysia website"><img src="media/tp/story.webp" alt="Company story on the Malaysia website" width="1440" height="970" loading="lazy" decoding="async"><span class="enlarge" aria-hidden="true">⤢</span></button>
 </div>
     </figure>
-    </div>
-  </div>
-</section>
-<section class="wrap birthday" id="birthday" aria-labelledby="birthday-title">
-  <div class="moment">
-    <div data-rise>
-      <h2 id="birthday-title">A song for <em>our CEO</em></h2>
+    <figure id="birthday" data-rise>
+      <figcaption><span>09</span> A song for our CEO</figcaption>
       <p>At our CEO’s 50th birthday celebration, I picked up my guitar and sang for him. My colleagues usually see me presenting designs. That evening, I got to share what I do as a musician.</p>
-      <a class="inline" href="https://www.youtube.com/watch?v=sgbuZ4MIR10">Watch the performance on YouTube <span aria-hidden="true">→</span></a>
-    </div>
-    <div data-rise class="memories">
-      <a class="performance" href="https://www.youtube.com/watch?v=sgbuZ4MIR10" aria-label="Watch Steven perform for the CEO’s 50th birthday on YouTube">
+      <a class="performance" href="https://www.youtube.com/watch?v=sgbuZ4MIR10" aria-haspopup="dialog" aria-controls="performance-player">
         <img loading="lazy" decoding="async" src="media/tp/performance.webp" width="1680" height="945" alt="Steven holding his guitar at the birthday celebration">
-        <span class="play" aria-hidden="true"></span>
+        <span class="watch">Watch performance</span>
       </a>
       <button type="button" class="photo" data-view aria-label="Enlarge · The Tokoplas team celebrating our CEO’s 50th birthday"><img src="media/tp/celebration.webp" width="1680" height="1260" alt="The Tokoplas team celebrating our CEO’s 50th birthday" loading="lazy" decoding="async"><span class="enlarge" aria-hidden="true">⤢</span></button>
+    </figure>
     </div>
   </div>
-  <div class="ending"><a class="inline" href="index.html#work"><span aria-hidden="true">←</span> Back to projects</a></div>
+  <div class="wrap ending"><a class="inline" href="index.html#work"><span aria-hidden="true">←</span> Back to projects</a></div>
 </section>
 </main>
 <dialog aria-label="Image viewer" data-lenis-prevent>
   <div class="viewerbar"><strong></strong><div><button aria-label="Previous image">←</button><button aria-label="Zoom in">+</button><button aria-label="Next image">→</button><button aria-label="Close viewer" autofocus>×</button></div></div>
   <div class="viewerbody"><img alt=""></div>
+</dialog>
+<dialog id="performance-player" aria-labelledby="performance-title" data-lenis-prevent>
+  <div class="player-panel">
+    <div class="player-head">
+      <strong id="performance-title">A song for our CEO</strong>
+      <button type="button" aria-label="Close video" autofocus>×</button>
+    </div>
+    <div class="video-slot"></div>
+    <a class="inline" href="https://www.youtube.com/watch?v=sgbuZ4MIR10">Open on YouTube <span aria-hidden="true">↗</span></a>
+  </div>
 </dialog>
 <footer id="contact">
 <div class="wrap"><div class="signoff" data-rise>
@@ -238,6 +242,6 @@
 <a href="#home" class="to-top" aria-label="Back to top">↑</a>
 <script src="lenis.js"></script>
 <script src="navigation.js"></script>
-<script src="study.js"></script>
+<script src="study.js?v=9048475428"></script>
 </body>
 </html>

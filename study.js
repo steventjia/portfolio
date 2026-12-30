@@ -44,7 +44,7 @@ function active(links,line,sticky=false){
   }
   return links.indexOf(selected);
 }
-const colors=['#171c26','#19201e','#241c1a','#191d26','#181e2c','#201c24','#241c18','#191e29'];
+const colors=['#171c26','#19201e','#241c1a','#191d26','#181e2c','#201c24','#241c18','#191e29','#251d18'];
 function repaint(){
   queued=false;
   const y=scrollY,h=innerHeight,run=document.documentElement.scrollHeight-h;
@@ -126,3 +126,30 @@ dialog.addEventListener('keydown',e=>{
   }
 });
 
+
+// Load the performance on demand and stop playback when the dialog closes.
+const player=$('#performance-player');
+if(player && player.showModal){
+  const trigger=$('.performance'),slot=player.querySelector('.video-slot');
+  trigger.addEventListener('click',event=>{
+    if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();
+    const frame=document.createElement('iframe');
+    frame.title='A song for our CEO · Steven Tjia';
+    frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.allowFullscreen=true;
+    frame.referrerPolicy='strict-origin-when-cross-origin';
+    frame.src='https://www.youtube-nocookie.com/embed/sgbuZ4MIR10?autoplay=1&playsinline=1&rel=0';
+    smooth?.stop();
+    player.showModal();
+    slot.replaceChildren(frame);
+  });
+  player.querySelector('button').onclick=()=>player.close();
+  player.addEventListener('click',e=>{if(e.target===player)player.close()});
+  player.addEventListener('close',()=>{
+    slot.replaceChildren();
+    smooth?.start();
+    trigger.focus({preventScroll:true});
+  });
+  window.addEventListener('pagehide',()=>{if(player.open)player.close()});
+}

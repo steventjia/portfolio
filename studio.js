@@ -3,7 +3,7 @@
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion:reduce)');
 const clamp=(x,low=0,high=1)=>Math.min(Math.max(x,low),high);
-const scene=$('#work'),track=$('.track'),projects=all('.track a'),header=$('header');
+const scene=$('#work'),projects=all('.track .project'),header=$('header');
 let smooth;
 function go(y,immediate=false){
   if(smooth) smooth.scrollTo(y,{duration:1.18,immediate,easing:t=>1-Math.pow(1-t,4)});
@@ -198,19 +198,7 @@ $('.quotes').addEventListener('touchend',e=>{
   touch=null;
 },{passive:true});
 
-// Drive the horizontal gallery from vertical scroll distance. Use a plain grid for reduced motion.
-let run=0,pan=0,travel=0,centers=[],step=0;
-const prev=$('#back'),next=$('#forward'),bar=$('.progress div');
 function layout(){
-  const pinned=!reduce.matches && innerWidth>900 && innerHeight>580;scene.classList.toggle('pinned',pinned);
-  track.style.transform='';
-  if(pinned){
-    pan=Math.max(1,track.scrollWidth-track.clientWidth);
-    run=Math.max(innerHeight,pan*1.12);
-    scene.style.setProperty('--run',run+'px');
-    centers=projects.map(c=>c.offsetLeft+c.offsetWidth/2);
-    step=centers[1]-centers[0];
-  }else{run=0;travel=0}
   smooth?.resize();
   paint();
 }
@@ -219,22 +207,12 @@ function setMotion(){
   if(!reduce.matches && window.Lenis)smooth=new Lenis({autoRaf:true,smoothWheel:true,lerp:.09});
   layout();
 }
-function moveThrough(px,now=false){
-  if(!run)return;
-  go(scene.getBoundingClientRect().top+scrollY+run*clamp(px/pan),now);
-}
-prev.onclick=()=>moveThrough(travel-step);
-next.onclick=()=>moveThrough(travel+step);
-for(const [i,card] of projects.entries()){
+for(const card of projects){
   const highlight=()=>scene.style.backgroundColor=card.style.getPropertyValue('--tone')||'';
   const clear=()=>scene.style.removeProperty('background-color');
   card.addEventListener('pointerenter',highlight);
   card.addEventListener('pointerleave',clear);
-  card.addEventListener('focus',()=>{
-    highlight();
-    if(!run||!card.matches(':focus-visible'))return;
-    moveThrough(centers[i]-track.clientWidth/2,true);
-  });
+  card.addEventListener('focus',highlight);
   card.addEventListener('blur',clear);
 }
 const links=all('nav a[href^="#"]').map(a=>({a,node:$(a.hash)}));
@@ -251,15 +229,6 @@ function paint(){
   const r=read.getBoundingClientRect();
   const lit=reduce.matches?words.length:Math.round(words.length*clamp((h*.92-r.top)/(r.height*.92+h*.17)));
   words.forEach((span,i)=>span.classList.toggle('unread',i>=lit));
-  const bounds=scene.getBoundingClientRect();
-  if(run){
-    const w=track.clientWidth,amount=clamp(-bounds.top/run);
-    travel=pan*amount;
-    track.style.transform='translate3d('+-travel+'px,0,0)';
-    bar.style.transform='scaleX('+(w+travel)/(w+pan)+')';
-    prev.disabled=amount<=.001;
-    next.disabled=amount>=.999;
-  }
   for(const {a,node} of links){
     const box=node.getBoundingClientRect();
     if(box.top<h*.4&&box.bottom>h*.4)a.setAttribute('aria-current','location');
