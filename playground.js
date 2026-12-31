@@ -6,6 +6,8 @@ function mountPlayground({on,signal}) {
   const header = find('header'), up = find('.to-top');
   const filters = [...library.querySelectorAll('.pg-filters a')];
   const card = find('.pg-card.amber');
+  const room = find('.fav-room');
+  mountFavorites(room, {on,signal});
   let section = '#home';
   function scrollState() {
     header.classList.toggle('scrolled',scrollY>48);
@@ -15,8 +17,9 @@ function mountPlayground({on,signal}) {
   function show(hash,y) {
     const collection = filters.find(a=>a.hash===hash);
     if (hash!=='#contact') {
-      section=collection?.hash || '#home';
-      deck.hidden=!!collection;
+      room.hidden=hash!=='#favorites';
+      section=room.hidden ? collection?.hash || '#home' : '#favorites';
+      deck.hidden=!!collection || !room.hidden;
       library.hidden=!collection;
       for (const link of filters) {
         const panel=find('#pg-'+link.hash.slice(1));
@@ -31,7 +34,7 @@ function mountPlayground({on,signal}) {
           });
         }
       }
-      document.title=(collection?'Hear me sing · Leonard Steven':'Playground · Steven Tjia');
+      document.title= !room.hidden ? 'My Favorite · Steven Tjia' : (collection?'Hear me sing · Leonard Steven':'Playground · Steven Tjia');
       up.href=section;
       find('footer a[href^="#"]').href=section;
     }
@@ -48,19 +51,23 @@ function mountPlayground({on,signal}) {
       history.replaceState({y:scrollY},'',location.href);
       history.pushState(null,'',hash);
     }
+    const previous=section;
     show(hash);
-    const focus = hash==='#home'?card:hash==='#contact'?find('.email'):find('.pg-filters [aria-current]');
+    const focus = hash==='#favorites'?find('.fav-return'):
+      hash==='#home'?(previous==='#favorites'?find('.pg-card.iris'):card):hash==='#contact'?find('.email'):find('.pg-filters [aria-current]');
     focus?.focus({preventScroll:true,focusVisible:false});
   });
-  on(card,'pointermove',e=>{
-    if(reduce.matches || e.pointerType==='touch')return;
-    const b=card.getBoundingClientRect();
-    const x=(e.clientX-b.left)/b.width, y=(e.clientY-b.top)/b.height;
-    card.style.setProperty('--rx',(0.5-y)*12+'deg');
-    card.style.setProperty('--ry',(x-0.5)*16+'deg');
-    card.style.setProperty('--shine',100-x*100+'%');
-  });
-  on(card,'pointerleave',()=>card.removeAttribute('style'));
+  for (const card of deck.querySelectorAll('a.pg-card')) {
+    on(card,'pointermove',e=>{
+      if(reduce.matches || e.pointerType==='touch')return;
+      const b=card.getBoundingClientRect();
+      const x=(e.clientX-b.left)/b.width, y=(e.clientY-b.top)/b.height;
+      card.style.setProperty('--rx',(0.5-y)*12+'deg');
+      card.style.setProperty('--ry',(x-0.5)*16+'deg');
+      card.style.setProperty('--shine',100-x*100+'%');
+    });
+    on(card,'pointerleave',()=>card.removeAttribute('style'));
+  }
   on(library,'click',e=>{
     const video=e.target.closest('.pg-video');
     if(!video || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !dialog.showModal)return;

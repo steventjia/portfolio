@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1e1e1e">
-<meta name="description" content="Discover Steven Tjia’s music, original songs and live performances as Leonard Steven.">
+<meta name="description" content="Discover Steven Tjia’s music, live performances, favorite series, albums and sports.">
 <title>Playground · Steven Tjia</title>
 <link rel="icon" href="media/avatar.png?v=74edaf2bbf">
 <link rel="stylesheet" href="studio.css?v=99fcebf7e6">
@@ -17,8 +17,10 @@
 <script defer src="music.js?v=53a63304e7"></script>
 <script defer src="studio.js?v=b3a0600773"></script>
 <script defer src="study.js?v=6d92c0246b"></script>
-<link rel="stylesheet" href="playground.css?v=2225147a10">
-<script defer src="playground.js?v=d4e4a34e52"></script>
+<link rel="stylesheet" href="playground.css?v=a7121195fc">
+<link rel="stylesheet" href="favorites.css?v=db1dd56e1b">
+<script defer src="favorites.js?v=4b6f0fbb89"></script>
+<script defer src="playground.js?v=468bd0c993"></script>
 <script defer src="navigation.js?v=468d62b223"></script>
 </head>
 <body>
@@ -82,7 +84,7 @@
  <span class="pg-title">Hear me sing</span>
  <span class="pg-go">Open catalog <span aria-hidden="true">↗</span></span>
  </a>
-<article class="pg-card iris" >
+<a class="pg-card iris" href="#favorites">
  <svg viewBox="0 0 284 396" class="gilt" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1">
 <path d="M110 14H40L14 40V356L40 382H244L270 356V40L244 14H174"/>
 <path opacity=".5" d="M100 19H42L19 42V354L42 377H242L265 354V42L242 19H184"/>
@@ -110,9 +112,9 @@
 <path transform="translate(-39 -10) scale(0.45)" fill="currentColor" stroke="none" d="M0-13Q1-1 10 0Q1 1 0 13Q-1 1-10 0Q-1-1 0-13"/><path transform="translate(17 -13) scale(0.36)" fill="currentColor" stroke="none" d="M0-13Q1-1 10 0Q1 1 0 13Q-1 1-10 0Q-1-1 0-13"/>
 <g stroke="var(--dark)"><circle cx="52" cy="-18" r="7" fill="none"/><path d="M49 -15l6-6"/><circle cx="52" cy="3" r="7" fill="none"/><path d="M49 6l6-6"/>
 <path d="M45 17h14" stroke-width="1.5"/><path d="M45 21h14" stroke-width="1.5"/><path d="M45 25h14" stroke-width="1.5"/><path d="M45 29h14" stroke-width="1.5"/><path d="M45 33h14" stroke-width="1.5"/><path d="M45 37h14" stroke-width="1.5"/></g></g></g></svg>
- <span class="pg-title">My favorite series</span>
- <span class="soon"><svg width="14" height="16" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><rect x="2" y="7" width="12" height="9" rx="2"/><path d="M4.5 7V5a3.5 3.5 0 117 0v2M8 10v3"/></svg>Coming soon</span>
- </article>
+ <span class="pg-title">My Favorite</span>
+ <span class="pg-go">Enter room <span aria-hidden="true">↗</span></span>
+ </a>
 <article class="pg-card jade" >
  <svg viewBox="0 0 284 396" class="gilt" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1">
 <path d="M110 14H40L14 40V356L40 382H244L270 356V40L244 14H174"/>
@@ -141,6 +143,91 @@
  <span class="soon"><svg width="14" height="16" viewBox="0 0 16 18" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><rect x="2" y="7" width="12" height="9" rx="2"/><path d="M4.5 7V5a3.5 3.5 0 117 0v2M8 10v3"/></svg>Coming soon</span>
  </article></div>
  </section>
+ 
+<section class="fav-room" aria-labelledby="fav-title" hidden>
+  <a class="inline pg-return fav-return" href="#home">← &nbsp; Back to Playground</a>
+  <div class="fav-heading">
+    <h1 id="fav-title">My <em>Favorite</em></h1>
+    <p class="pg-pick">Pick something in the room</p>
+  </div>
+  <div class="fav-stage">
+    <div class="fav-scene" role="img" aria-label="An acoustic guitar, a pedalboard, a turntable and records, a vintage TV, and a framed Messi jersey above a football and dumbbells."></div>
+    
+      <button type="button" class="fav-spot fav-albums" data-shelf="albums" aria-haspopup="dialog" aria-label="Favorite albums, 6 picks">
+        <span class="fav-marker"><svg width="18" height="22" viewBox="-10 -13 20 26" aria-hidden="true"><path fill="currentColor" d="M0-13Q1-1 10 0Q1 1 0 13Q-1 1-10 0Q-1-1 0-13"/></svg><span>I</span></span>
+        <span class="fav-label">Favorite albums <small>06</small></span>
+      </button>
+      <template id="fav-albums">
+        <button class="fav-thumb" type="button" aria-label="Keterkaitan Keterikatan" title="Keterkaitan Keterikatan" data-info="NOAH · 2019"><img alt="" src="favorites/keterkaitan-keterikatan.webp"></button><button class="fav-thumb" type="button" aria-label="Seperti Seharusnya" title="Seperti Seharusnya" data-info="NOAH · 2012"><img alt="" src="favorites/seperti-seharusnya.webp"></button><button class="fav-thumb" type="button" aria-label="Hari Yang Cerah" title="Hari Yang Cerah" data-info="NOAH · 2022"><img alt="" src="favorites/hari-yang-cerah.webp"></button><button class="fav-thumb" type="button" aria-label="Room for Squares" title="Room for Squares" data-info="John Mayer · 2001"><img alt="" src="favorites/room-for-squares.webp"></button><button class="fav-thumb" type="button" aria-label="Heavier Things" title="Heavier Things" data-info="John Mayer · 2003"><img alt="" src="favorites/heavier-things.webp"></button><button class="fav-thumb" type="button" aria-label="Continuum" title="Continuum" data-info="John Mayer · 2006"><img alt="" src="favorites/continuum.webp"></button>
+      </template>
+      <button type="button" class="fav-spot fav-series" data-shelf="series" aria-haspopup="dialog" aria-label="Favorite series, 9 picks">
+        <span class="fav-marker"><svg width="18" height="22" viewBox="-10 -13 20 26" aria-hidden="true"><path fill="currentColor" d="M0-13Q1-1 10 0Q1 1 0 13Q-1 1-10 0Q-1-1 0-13"/></svg><span>II</span></span>
+        <span class="fav-label">Favorite series <small>09</small></span>
+      </button>
+      <template id="fav-series">
+        <button class="fav-thumb" type="button" aria-label="Peaky Blinders" title="Peaky Blinders" data-info="2013 · Drama"><img alt="" src="favorites/peaky-blinders.webp"></button><button class="fav-thumb" type="button" aria-label="Arrow" title="Arrow" data-info="2012 · Drama"><img alt="" src="favorites/arrow.webp"></button><button class="fav-thumb" type="button" aria-label="Dark" title="Dark" data-info="2017 · Drama"><img alt="" src="favorites/dark.webp"></button><button class="fav-thumb" type="button" aria-label="Money Heist" title="Money Heist" data-info="2017 · Action"><img alt="" src="favorites/money-heist.webp"></button><button class="fav-thumb" type="button" aria-label="Prison Break" title="Prison Break" data-info="2005 · Drama"><img alt="" src="favorites/prison-break.webp"></button><button class="fav-thumb" type="button" aria-label="Breaking Bad" title="Breaking Bad" data-info="2008 · Drama"><img alt="" src="favorites/breaking-bad.webp"></button><button class="fav-thumb" type="button" aria-label="Shameless" title="Shameless" data-info="2011 · Drama"><img alt="" src="favorites/shameless.webp"></button><button class="fav-thumb" type="button" aria-label="Suits" title="Suits" data-info="2011 · Drama"><img alt="" src="favorites/suits.webp"></button><button class="fav-thumb" type="button" aria-label="White Collar" title="White Collar" data-info="2009 · Drama"><img alt="" src="favorites/white-collar.webp"></button>
+      </template>
+      <button type="button" class="fav-spot fav-sports" data-shelf="sports" aria-haspopup="dialog" aria-label="Favorite sports, 2 picks">
+        <span class="fav-marker"><svg width="18" height="22" viewBox="-10 -13 20 26" aria-hidden="true"><path fill="currentColor" d="M0-13Q1-1 10 0Q1 1 0 13Q-1 1-10 0Q-1-1 0-13"/></svg><span>III</span></span>
+        <span class="fav-label">Favorite sports <small>02</small></span>
+      </button>
+      <template id="fav-sports">
+        <button class="fav-thumb" type="button" aria-label="Football" title="Football" data-info="I’ve cheered for FC Barcelona and Lionel Messi since 2011."><img alt="" src="favorites/football.svg"></button><button class="fav-thumb" type="button" aria-label="Gym" title="Gym" data-info="Weight training"><img alt="" src="favorites/gym.svg"></button>
+      </template>
+    
+      <button type="button" class="fav-item fav-guitar" data-item="cort" aria-haspopup="dialog" aria-labelledby="guitar-title" aria-describedby="guitar-story">
+        <span class="fav-pin" aria-hidden="true"></span>
+        <span class="fav-note"><strong id="guitar-title">Cort MR710F NAT</strong><span id="guitar-story">I play this acoustic guitar at my gigs and use it to record my original songs.</span>
+        <small>View photo ↗</small></span>
+      </button>
+      <button type="button" class="fav-item fav-jersey" data-item="messi" aria-haspopup="dialog" aria-labelledby="jersey-title" aria-describedby="jersey-story">
+        <span class="fav-pin" aria-hidden="true"></span>
+        <span class="fav-note"><strong id="jersey-title">Messi’s No. 10</strong><span id="jersey-story">I love football. I’ve been a fan of Lionel Messi and FC Barcelona since 2011.</span>
+        <small>View photo ↗</small></span>
+      </button>
+      <button type="button" class="fav-item fav-pedalboard" data-item="pedals" aria-haspopup="dialog" aria-labelledby="pedalboard-title" aria-describedby="pedalboard-story">
+        <span class="fav-pin" aria-hidden="true"></span>
+        <span class="fav-note"><strong id="pedalboard-title">My pedalboard</strong><span id="pedalboard-story">I work as a UI/UX designer by day. This is the rig I take to bars and restaurants for my live looping sets.</span>
+        <small>View gear ↗</small></span>
+      </button>
+  </div>
+  <div class="fav-shortcuts">
+    <button type="button" data-shelf="albums" aria-haspopup="dialog">
+      <span class="fav-suit" aria-hidden="true">I</span> Favorite albums
+      <small>06</small><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+    </button>
+    <button type="button" data-shelf="series" aria-haspopup="dialog">
+      <span class="fav-suit" aria-hidden="true">II</span> Favorite series
+      <small>09</small><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+    </button>
+    <button type="button" data-shelf="sports" aria-haspopup="dialog">
+      <span class="fav-suit" aria-hidden="true">III</span> Favorite sports
+      <small>02</small><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+    </button>
+  </div>
+  <dialog aria-labelledby="fav-category" class="fav-dialog" data-lenis-prevent>
+    <div class="fav-viewer">
+      <button class="fav-close" type="button" aria-label="Close collection" autofocus><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 3l14 14M3 17L17 3"/></svg></button>
+      <h2 id="fav-category"></h2>
+      <div class="fav-stack"></div>
+      <div class="fav-controls">
+        <button class="fav-prev" type="button" aria-label="Previous card"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+        <div class="fav-caption" aria-live="polite" aria-atomic="true">
+          <small></small><h3></h3><p></p>
+        </div>
+        <button class="fav-next" type="button" aria-label="Next card"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      </div>
+      <div class="fav-strip" role="group" aria-label="Choose a card"></div>
+    </div>
+  </dialog>
+  <dialog aria-labelledby="fav-story-title" class="fav-story" data-lenis-prevent>
+    <div class="fav-paper">
+      <button class="fav-close" type="button" aria-label="Close photo" autofocus>×</button>
+      <div class="fav-photos"></div>
+      <h2 id="fav-story-title"></h2><p></p>
+    </div>
+  </dialog>
+</section>
  <section class="pg-library wrap" aria-labelledby="catalog-title" hidden>
  <a class="inline pg-return" href="#home">← &nbsp; Back to Playground</a>
  <div class="pg-intro"><div><h1 id="catalog-title">Hear me <em>sing</em></h1>
