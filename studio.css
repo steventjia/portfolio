@@ -255,7 +255,8 @@ h1{font-size:clamp(32px,3.34vw,48px);letter-spacing:-.03em;text-shadow:0 2px 24p
 .quotes{min-height:270px}
 .quotes figure:not([hidden]){display:grid;grid-template-columns:62px 1fr;gap:28px}
 .quotes figure div{display:contents}
-blockquote{grid-column:1/-1;grid-row:1;font:500 clamp(21px,1.72vw,28px)/1.38 Rounded;text-wrap:pretty}
+blockquote{grid-column:1/-1;grid-row:1;font:500 1em/1.38 Rounded;text-wrap:pretty}
+.intro .bio,blockquote{font-size:clamp(21px,1.72vw,28px)}
 .quotes img{border-radius:50%;width:62px;height:62px}
 figcaption{align-self:center;color:var(--accent)}
 figcaption span{display:block;font-size:14px;color:var(--muted)}
