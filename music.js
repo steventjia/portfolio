@@ -8,6 +8,56 @@ const soundtrack = (() => {
   let button, observer, player;
   let started = false, muted = false, away = false, resumeAt = 0;
   const suspended = () => document.hidden || away || player?.open;
+
+  // Fade on the audio clock, so main-thread animations cannot step the gain.
+  // Wait for actual playback: fetching the next track can take longer than the fade.
+  let context, gain, frame, fadeSeconds = 0;
+  function prepareFade(seconds) {
+    cancelAnimationFrame(frame);
+    fadeSeconds = seconds;
+    const Context = window.AudioContext || window.webkitAudioContext;
+    if (!context && Context && navigator.userActivation?.isActive !== false) {
+      try {
+        context = new Context();
+        const output = context.createGain();
+        output.gain.value = 0;
+        output.connect(context.destination);
+        context.createMediaElementSource(audio).connect(output);
+        gain = output.gain;
+        audio.volume = 1;
+      } catch {
+        context?.close().catch(()=>{});
+        context = null;
+      }
+    }
+    if (gain) {
+      gain.cancelScheduledValues(context.currentTime);
+      gain.setValueAtTime(0, context.currentTime);
+      if (context.state !== 'running') context.resume().catch(paint);
+    } else {
+      // Native volume fallback for browsers without a Web Audio graph.
+      audio.volume = 0.0001;
+    }
+  }
+  audio.addEventListener('playing', () => {
+    if (!fadeSeconds || audio.paused || suspended() || muted) return;
+    const seconds = fadeSeconds;
+    fadeSeconds = 0;
+    if (gain) {
+      const now = context.currentTime;
+      gain.setValueAtTime(0, now);
+      gain.linearRampToValueAtTime(1, now + seconds);
+    } else {
+      const began = performance.now();
+      function step(now) {
+        if (audio.paused) return;
+        const progress = Math.min(1, Math.max(0, (now - began) / (seconds * 1000)));
+        audio.volume = progress;
+        if (progress < 1) frame = requestAnimationFrame(step);
+      }
+      frame = requestAnimationFrame(step);
+    }
+  });
   function paint() {
     if (!button) return;
     const playing = !muted && !audio.paused && !audio.error;
@@ -17,7 +67,9 @@ const soundtrack = (() => {
   }
   function play() {
     if (!started || muted || suspended() || !audio.paused) return;
-    if (!audio.hasAttribute('src') || audio.error) {
+    const newTrack = !audio.hasAttribute('src') || audio.error;
+    prepareFade(newTrack && !resumeAt ? 0.35 : 0.12);
+    if (newTrack) {
       audio.src = 'lofi-' + String(track).padStart(2, '0') + '.mp3';
     }
     audio.play().catch(paint);

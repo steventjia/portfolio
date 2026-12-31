@@ -28,7 +28,7 @@
     on(document,'focusin',e=>{if(!top.contains(e.target))close()});
     on(document,'keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){close();menu.focus()}});
     soundtrack.bind();
-    restore = (showing === home ? mountHome : mountStudy)({on,watch,signal});
+    restore = (showing === home ? mountHome : showing === 'playground.html' ? mountPlayground : mountStudy)({on,watch,signal});
   }
 
   // Keep the original static URLs usable as direct links. Cache only markup,
@@ -47,6 +47,7 @@
     const request = ++sequence;
     const name = route(url);
     if (name === showing) {
+      if (push && location.href !== url.href) history.pushState(null,'',url);
       restore(url.hash, y);
       return;
     }
@@ -64,7 +65,7 @@
       showing = name;
       document.title = next.title;
       document.querySelector('meta[name="description"]').content = next.querySelector('meta[name="description"]').content;
-      document.getElementById('study-style').media = name === home ? 'not all' : 'all';
+      document.getElementById('study-style').media = name.startsWith('project') ? 'all' : 'not all';
       document.getElementById('tokoplas-style').media = name === 'project6.html' ? 'all' : 'not all';
       document.body.replaceChildren(...next.body.childNodes);
       window.scrollTo({top:0,behavior:'instant'});
@@ -88,7 +89,7 @@
     if (event.defaultPrevented) return;
     const url = new URL(a.href);
     if (url.origin !== folder.origin || new URL('.',url).pathname !== folder.pathname ||
-        !/^(index|project[1-6])\.html$/.test(route(url))) return;
+        !/^(index|playground|project[1-6])\.html$/.test(route(url))) return;
     event.preventDefault();
     visit(url,true);
   });
@@ -102,9 +103,10 @@
     welcomeVisitor();
     document.documentElement.classList.remove('starting');
   }
-  else soundtrack.start();
+  else if (showing !== 'playground.html') soundtrack.start();
   mount();
   if (location.hash) {
+    if (showing === 'playground.html') { restore(location.hash); return; }
     const initial = location.href;
     const jump = () => { if (initial === location.href) restore(location.hash); };
     window.addEventListener(document.querySelector('#welcome[open]') ? 'portfolio-enter' : 'load', jump, {once:true});
