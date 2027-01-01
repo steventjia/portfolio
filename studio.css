@@ -252,8 +252,9 @@ h1{font-size:clamp(32px,3.34vw,48px);letter-spacing:-.03em;text-shadow:0 2px 24p
 .download:hover{color:var(--accent)}
 .reviews{padding:88px 0 68px;background:#221d18}
 .reviews .wrap{display:grid;grid-template-columns:27% 1fr;align-items:start}
-.quotes{min-height:270px}
-.quotes figure:not([hidden]){display:grid;grid-template-columns:62px 1fr;gap:28px}
+.quotes{min-height:270px;min-width:0;display:grid;align-items:start;overflow:clip;touch-action:pan-y pinch-zoom}
+.quotes figure:not([hidden]){grid-area:1/1;display:grid;grid-template-columns:62px 1fr;gap:28px}
+.quotes figure[aria-hidden=true]{visibility:hidden;pointer-events:none}
 .quotes figure div{display:contents}
 blockquote{grid-column:1/-1;grid-row:1;font:500 1em/1.38 Rounded;text-wrap:pretty}
 .intro .bio,blockquote{font-size:clamp(21px,1.72vw,28px)}
@@ -263,7 +264,7 @@ figcaption span{display:block;font-size:14px;color:var(--muted)}
 .controls{grid-column:2;gap:13px}
 .controls button{color:var(--accent);font-size:32px;width:40px;height:44px;line-height:1}
 #dots button{display:grid;place-items:center;width:23px}
-#dots button:after{content:"";width:8px;height:8px;background:#fff4;border-radius:50%}
+#dots button:after{content:"";width:8px;height:8px;background:#fff4;border-radius:50%;transition:background .25s}
 #dots [aria-pressed=true]:after{background:var(--accent)}
 footer{padding-top:clamp(50px,4vw,82px);background:radial-gradient(ellipse at 76% 103%,#503021,transparent 63%),#16110e;overflow:clip}
 .signoff{position:relative;display:flex;align-items:center;justify-content:space-between;padding-bottom:32px}

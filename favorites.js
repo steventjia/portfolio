@@ -65,7 +65,6 @@ function mountFavorites(room, {on, signal}) {
       add('rig','My five pedals, with the Spark and Tube Screamer together on the left');
       add('board','The flame-grain wooden base and power switch','0%');
       add('board','Power supply and cabling underneath','100%');
-      add('pedals','My effects layout with the Skylar, Ditto, Play Acoustic, Spark and Tube Screamer');
     } else add(photo,title);
     story.showModal();
     story.scrollTop=0;

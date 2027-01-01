@@ -199,12 +199,28 @@ const dots=slides.map((slide,index)=>{
   return dot;
 });
 let selected=0;
+// Keep all quotes in the same grid cell so the controls stay put on short quotes.
+slides.forEach((slide,i)=>{
+  slide.setAttribute('aria-hidden',String(i!==selected));
+  slide.hidden=false;
+  dots[i].setAttribute('aria-pressed',String(i===selected));
+});
 function review(n){
+  const direction=Math.sign(n-selected);
+  if(!direction)return;
+  const outgoing=slides[selected];
   selected=(n+slides.length)%slides.length;
-  slides.forEach((s,i)=>{s.hidden=i!==selected;s.classList.toggle('reveal',!s.hidden)});
+  const incoming=slides[selected];
+  slides.forEach(slide=>slide.getAnimations().forEach(animation=>animation.cancel()));
+  outgoing.setAttribute('aria-hidden','true');
+  incoming.setAttribute('aria-hidden','false');
   dots.forEach((dot,i)=>dot.setAttribute('aria-pressed',String(i===selected)));
+  if(reduce.matches)return;
+  const timing={duration:540,easing:'cubic-bezier(.22,.7,.24,1)'};
+  const frame=x=>({transform:'translateX('+x+'%)',visibility:'visible'});
+  outgoing.animate([frame(0),frame(-105*direction)],timing);
+  incoming.animate([frame(105*direction),frame(0)],timing);
 }
-review(0);
 $('#prev').onclick=()=>review(selected-1);
 $('#next').onclick=()=>review(selected+1);
 let touch;

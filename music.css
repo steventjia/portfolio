@@ -61,7 +61,7 @@ html.welcoming,html.welcoming body{overflow:hidden;overscroll-behavior:none}
   filter:sepia(.14) contrast(1.04);
 }
 .welcome-art svg{position:absolute;inset:0;width:100%;height:100%;color:#ffdaad}
-#welcome-title{font:700 clamp(30px,min(9.35vw,8.3svh),70px)/1.12 Rounded,sans-serif;letter-spacing:-.055em;margin-top:clamp(16px,2.3svh,26px)}
+#welcome-title{font:700 clamp(28px,min(8.8vw,7.8svh),66px)/1.12 Rounded,sans-serif;letter-spacing:-.055em;margin-top:clamp(16px,2.3svh,26px)}
 .welcome-content .pill{margin-top:clamp(30px,5svh,52px)}
 .welcome-content .pill:is(:hover,:focus-visible) .arrow{transform:rotate(45deg)}
 @media(max-width:650px){
@@ -71,7 +71,7 @@ html.welcoming,html.welcoming body{overflow:hidden;overscroll-behavior:none}
 @media(max-height:520px){
   .welcome-content{padding-block:14px}
   .welcome-art{width:clamp(104px,42svh,210px)}
-  #welcome-title{font-size:33px;margin-top:8px}
+  #welcome-title{font-size:31px;margin-top:8px}
   .welcome-content .pill{margin-top:16px}
 }
 @media(prefers-reduced-motion:no-preference){
@@ -108,4 +108,4 @@ html.welcoming,html.welcoming body{overflow:hidden;overscroll-behavior:none}
   .hero .profile.dealt{animation:none}
   .profile.dealt a{animation:rise .6s .76s backwards}
 }
-@media(max-width:410px){#welcome-title{font-size:9.1vw}}
+@media(max-width:410px){#welcome-title{font-size:8.55vw}}
