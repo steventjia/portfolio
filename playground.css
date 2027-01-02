@@ -122,3 +122,8 @@ html:has(.pg-modal[open]){overflow:hidden}
 }
 
 @media(max-width:760px) and (min-height:780px){.pg-card.amber{width:min(55vw,26svh,234px)}}
+
+.pg-game:not([hidden]){position:fixed;inset:0;background:#11130f;z-index:1000;height:100vh;height:100dvh}
+.pg-game iframe{display:block;border:0;width:100%;height:100%}
+body:has(.pg-game:not([hidden])){overflow:hidden}
+body:has(.pg-game:not([hidden]))>:is(.skip,header,footer,.to-top){display:none}
