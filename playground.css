@@ -12,7 +12,7 @@
 .pg-sky i:nth-child(5){left:22%;top:24%;scale:.42}
 .pg-sky i:nth-child(6){left:89%;top:38%;scale:.45}
 .pg-heading{text-align:center;margin-bottom:clamp(27px,4.6svh,65px)}
-.pg h1{font-size:clamp(52px,min(5.5vw,8svh),80px);letter-spacing:-.052em;line-height:1.1}
+.pg h1{font-size:clamp(47px,min(4.95vw,7.2svh),72px);letter-spacing:-.052em;line-height:1.1}
 .pg :is(.pg-intro,.fav-heading) h1{font-size:clamp(38px,min(3.75vw,6.6svh),56px)}
 .pg-pick{display:flex;justify-content:center;align-items:center;gap:14px;font-size:16px;color:#d5bfae;margin:12px 0 0}
 .pg-pick:before,.pg-pick:after{content:'';width:45px;height:1px;background:linear-gradient(90deg,transparent,#deb58a99)}
@@ -86,7 +86,7 @@ html:has(.pg-modal[open]){overflow:hidden}
 }
 @media(max-width:760px){
  .pg-deck{padding:96px 0 34px}
- .pg h1{font-size:clamp(39px,10vw,54px)}
+ .pg h1{font-size:clamp(35px,9vw,49px)}
  .pg :is(.pg-intro,.fav-heading) h1{font-size:clamp(32px,8.7vw,42px)}
  .pg-heading{margin-bottom:21px}
  .pg-pick{font-size:14px;margin-top:6px}
